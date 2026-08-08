@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Fashola — ML Engineer</title>
+<meta name="description" content="ML Engineer with 5 years across data analysis, product analytics, and ML engineering. Lead ML Engineer at Agrolinking Solutions. Nigeria, working globally.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<style>
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding-top: 66px; position: relative; overflow: hidden;
+}
+.hero-inner {
+  max-width: 1180px; margin: 0 auto;
+  padding: 5rem var(--pad-page); position: relative; z-index: 1;
+}
+.hero-orb {
+  width: 700px; height: 700px; top: -80px; right: -160px;
+  background: radial-gradient(circle, rgba(0,201,160,0.09) 0%, transparent 70%);
+}
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 700; letter-spacing: -0.035em; line-height: 1.0;
+  max-width: 860px; margin-bottom: 1.6rem;
+}
+.hero-headline .accent { color: var(--teal); }
+.hero-sub {
+  font-size: 1.08rem; max-width: 500px; font-weight: 300;
+  line-height: 1.8; margin-bottom: 2.75rem; color: var(--muted);
+}
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+
+.hero-stats {
+  display: flex; align-items: stretch; flex-wrap: wrap;
+  border: 0.5px solid var(--border); background: var(--navy-2); width: fit-content;
+}
+.hero-stat {
+  padding: 1.4rem 1.85rem; border-right: 0.5px solid var(--border);
+}
+.hero-stat:last-child { border-right: none; }
+.stat-val {
+  font-family: var(--font-display); font-size: 2.4rem;
+  font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--white);
+}
+.stat-val .t { color: var(--teal); }
+.stat-label { font-family: var(--font-mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-top: 5px; }
+
+/* ── JOURNEY STRIP ── */
+.journey-strip {
+  background: var(--navy-2);
+  border-top: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border);
+  padding: 3rem 0;
+}
+.journey-inner {
+  max-width: 1180px; margin: 0 auto; padding: 0 var(--pad-page);
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0; position: relative;
+}
+.journey-inner::before {
+  content: '';
+  position: absolute; top: 50%; left: calc(33.33% + 1.5rem);
+  right: calc(33.33% + 1.5rem); height: 1px;
+  background: linear-gradient(90deg, var(--teal-border), var(--teal-border));
+  display: none;
+}
+.phase {
+  padding: 0 2.5rem; border-right: 0.5px solid var(--border);
+  text-align: center;
+}
+.phase:first-child { padding-left: 0; text-align: left; }
+.phase:last-child  { border-right: none; padding-right: 0; text-align: right; }
+.phase-year { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.5rem; }
+.phase-title { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 0.4rem; letter-spacing: -0.01em; }
+.phase-desc { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+.phase-arrow {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; color: var(--teal); opacity: 0.35;
+  padding: 0 1rem;
+}
+
+/* ── WHAT I DO ── */
+.what-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0; border: 0.5px solid var(--border); margin-top: 2.5rem;
+}
+.what-item {
+  padding: 2.25rem; border-right: 0.5px solid var(--border);
+  transition: background var(--dur) ease;
+}
+.what-item:last-child { border-right: none; }
+.what-item:hover { background: var(--navy-3); }
+.what-icon { font-size: 1.3rem; margin-bottom: 1rem; display: block; line-height: 1; }
+.what-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+.what-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* ── FEATURED WORK ── */
+.feat-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5px; background: var(--border); border: 0.5px solid var(--border);
+}
+.feat-card {
+  background: var(--navy-2); padding: 2.25rem; position: relative; overflow: hidden;
+  transition: background var(--dur) ease;
+}
+.feat-card:hover { background: var(--navy-3); }
+.feat-card::after { content:''; position:absolute; top:0; left:0; right:0; height:1.5px; background:var(--teal); opacity:0; transition:opacity var(--dur) ease; }
+.feat-card:hover::after, .feat-card.primary::after { opacity:1; }
+.feat-card.primary { grid-column: span 2; background: var(--navy-3); }
+.feat-name { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; margin: 0.65rem 0 0.4rem; color: var(--white); }
+.feat-role { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.9rem; }
+.feat-desc { font-size: 13.5px; color: var(--muted); line-height: 1.75; margin-bottom: 1.35rem; }
+.feat-links { display: flex; gap: 1.25rem; align-items: center; }
+
+/* ── TOOLS MARQUEE ── */
+.tools-section { border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); padding: 1.4rem 0; overflow: hidden; background: var(--navy-2); }
+
+/* ── PROOF STRIP ── */
+.proof-strip { display: flex; align-items: center; justify-content: center; gap: 3rem; flex-wrap: wrap; padding: 3rem var(--pad-page); border-bottom: 0.5px solid var(--border); max-width: 1180px; margin: 0 auto; }
+.proof-val { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--white); letter-spacing: -0.04em; display: block; }
+.proof-val .t { color: var(--teal); }
+.proof-label { font-family: var(--font-mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); display: block; margin-top: 3px; }
+.proof-sep { width: 0.5px; height: 38px; background: var(--border-2); }
+
+@media (max-width: 900px) {
+  .hero-stats { flex-direction: column; width: 100%; }
+  .hero-stat  { border-right: none; border-bottom: 0.5px solid var(--border); }
+  .hero-stat:last-child { border-bottom: none; }
+  .feat-grid  { grid-template-columns: 1fr; }
+  .feat-card.primary { grid-column: span 1; }
+  .what-grid  { grid-template-columns: 1fr; }
+  .what-item  { border-right: none; border-bottom: 0.5px solid var(--border); }
+  .what-item:last-child { border-bottom: none; }
+  .journey-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .phase { padding: 0; text-align: left !important; border-right: none; border-bottom: 0.5px solid var(--border); padding-bottom: 1.5rem; }
+  .phase:last-child { border-bottom: none; padding-bottom: 0; }
+  .proof-sep { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">John<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="journey.html">Journey</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="nav-cta">Hire me</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile">
+    <a href="index.html">Home</a>
+    <a href="work.html">Work</a>
+    <a href="journey.html">Journey</a>
+    <a href="experience.html">Experience</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Hire me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="glow-orb hero-orb" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="eyebrow" style="animation:fadeUp 0.8s var(--ease) 0.1s both">ML Engineer · 5 Years · Nigeria to Global</div>
+    <h1 class="hero-headline" style="animation:fadeUp 0.8s var(--ease) 0.25s both">
+      From data analyst<br>
+      to ML engineer.<br>
+      <span class="accent">Still building.</span>
+    </h1>
+    <p class="hero-sub" style="animation:fadeUp 0.8s var(--ease) 0.4s both">
+      5 years across data analysis, product analytics, and ML engineering.
+      Now building production AI systems for fintech, DeFi, and agricultural intelligence.
+      Based in Nigeria. Available globally.
+    </p>
+    <div class="hero-cta" style="animation:fadeUp 0.8s var(--ease) 0.52s both">
+      <a href="work.html" class="btn btn-primary">View my work →</a>
+      <a href="journey.html" class="btn btn-ghost">See the journey</a>
+    </div>
+    <div class="hero-stats" style="animation:fadeUp 0.8s var(--ease) 0.65s both">
+      <div class="hero-stat">
+        <div class="stat-val"><span id="error-counter">—</span></div>
+        <div class="stat-label">avg forecast error · live production</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-val">5<span class="t">+</span></div>
+        <div class="stat-label">years · data and ML</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-val">17</div>
+        <div class="stat-label">commodities · live system</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-val">4</div>
+        <div class="stat-label">deployed ML systems</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCURACY STRIP -->
+<div class="accuracy-strip">
+  <span class="accuracy-label">Live system accuracy</span>
+  <div class="accuracy-bar-wrap">
+    <div class="accuracy-bar-fill" id="acc-bar"></div>
+  </div>
+  <div class="accuracy-number" id="acc-number">—</div>
+  <span class="accuracy-note">98.3% accurate · 17/17 commodities within 3% target · Agrolinking Solutions</span>
+</div>
+
+<!-- JOURNEY STRIP -->
+<div class="journey-strip">
+  <div class="journey-inner">
+    <div class="phase reveal">
+      <div class="phase-year">2021 to 2023</div>
+      <div class="phase-title">Data Analyst</div>
+      <p class="phase-desc">SQL, Excel, Python, BI dashboards. Crime data, sales analytics, music streaming, HR, real estate. Learning to read data and tell stories with it.</p>
+    </div>
+    <div class="phase reveal" style="text-align:center">
+      <div class="phase-year">2023 to 2024</div>
+      <div class="phase-title">Product and On-Chain Analyst</div>
+      <p class="phase-desc">DeFi protocols, on-chain data via Dune, product metrics for blockchain startups. Where analytical thinking met complex system behaviour.</p>
+    </div>
+    <div class="phase reveal">
+      <div class="phase-year">2024 to Present</div>
+      <div class="phase-title">ML Engineer</div>
+      <p class="phase-desc">Production ensemble models, FastAPI deployments, autonomous agents. The analysis background becomes the foundation for systems that actually ship.</p>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT I DO -->
+<section class="section">
+  <div class="container">
+    <div class="eyebrow reveal">Current focus</div>
+    <h2 class="reveal" style="max-width:520px; margin-bottom:0">ML engineering across three high-stakes domains.</h2>
+    <div class="what-grid">
+      <div class="what-item reveal">
+        <span class="what-icon">⬡</span>
+        <div class="what-title">Fintech and DeFi Intelligence</div>
+        <p class="what-desc">Liquidity prediction, transaction failure detection, autonomous on-chain agents, and payment corridor analytics for African fintech and DeFi protocols.</p>
+      </div>
+      <div class="what-item reveal">
+        <span class="what-icon">◈</span>
+        <div class="what-title">Agricultural ML</div>
+        <p class="what-desc">Commodity price forecasting, multi-model ensembles, time-series intelligence, and market sourcing analytics for agricultural markets in emerging economies.</p>
+      </div>
+      <div class="what-item reveal">
+        <span class="what-icon">◎</span>
+        <div class="what-title">Public Safety Analytics</div>
+        <p class="what-desc">Intelligence-grade crime analytics and predictive modelling for law enforcement. Informed by a criminology academic background that most ML engineers do not have.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS MARQUEE -->
+<div class="tools-section" aria-hidden="true">
+  <div class="marquee-wrap">
+    <div class="marquee-inner">
+      <span class="marquee-item"><span class="marquee-dot"></span>Python</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>XGBoost</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>LightGBM</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Prophet</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>ARIMA</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>SHAP</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>FastAPI</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>React</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>TypeScript</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Streamlit</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>SQL</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Solana</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Power BI</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Tableau</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Dune Analytics</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>LangChain</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Python</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>XGBoost</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>LightGBM</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Prophet</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>ARIMA</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>SHAP</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>FastAPI</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>React</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>TypeScript</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Streamlit</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>SQL</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Solana</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Power BI</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Tableau</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Dune Analytics</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>LangChain</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED WORK -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="eyebrow reveal">Featured work</div>
+    <h2 class="reveal" style="margin-bottom:2.25rem">What I have shipped.</h2>
+    <div class="feat-grid">
+
+      <div class="feat-card primary reveal">
+        <span class="tag tag-teal tag-live">Live in production</span>
+        <div class="feat-name">Agrolinking Commodity Intelligence Platform</div>
+        <div class="feat-role">Lead ML Engineer · Agrolinking Solutions</div>
+        <p class="feat-desc">5-model ensemble forecasting 17 Nigerian agricultural commodities with 1.7% average error. Fully automated daily pipeline, live FastAPI, Streamlit dashboard, WhatsApp alerts.</p>
+        <div class="metric-row" style="margin-bottom:1.25rem">
+          <div><div class="metric-val">1.7%</div><div class="metric-label">avg error</div></div>
+          <div><div class="metric-val">17</div><div class="metric-label">commodities</div></div>
+          <div><div class="metric-val">5</div><div class="metric-label">models/commodity</div></div>
+          <div><div class="metric-val">6</div><div class="metric-label">horizons</div></div>
+        </div>
+        <div class="stack" style="margin-bottom:1.25rem">
+          <span class="chip">XGBoost</span><span class="chip">LightGBM</span><span class="chip">Prophet</span>
+          <span class="chip">ARIMA</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">SHAP</span>
+        </div>
+        <div class="feat-links">
+          <a href="https://agrolinking-intelligence-api.onrender.com/docs" target="_blank" rel="noopener" class="proj-link proj-link-primary">Live API →</a>
+          <a href="https://agrolinking-intelligence-f8qq4uhupaax2qny8rpcpx.streamlit.app" target="_blank" rel="noopener" class="proj-link proj-link-secondary">Dashboard →</a>
+          <a href="work.html#agrolinking" class="proj-link proj-link-secondary">Full case study →</a>
+        </div>
+      </div>
+
+      <div class="feat-card reveal">
+        <span class="tag tag-teal tag-live">Deployed</span>
+        <div class="feat-name">FRIDAY</div>
+        <div class="feat-role">Fintech ML · Paycrest Case Study</div>
+        <p class="feat-desc">Predicts African payment corridor failures before they happen. 3-model ensemble, SHAP explainability, FastAPI backend, React frontend, 39-test suite.</p>
+        <div class="stack" style="margin-bottom:1.1rem">
+          <span class="chip">Random Forest</span><span class="chip">XGBoost</span><span class="chip">SHAP</span><span class="chip">FastAPI</span><span class="chip">React</span>
+        </div>
+        <div class="feat-links">
+          <a href="https://friday-beige-beta.vercel.app" target="_blank" rel="noopener" class="proj-link proj-link-primary">Live demo →</a>
+          <a href="work.html#friday" class="proj-link proj-link-secondary">Case study →</a>
+        </div>
+      </div>
+
+      <div class="feat-card reveal">
+        <span class="tag tag-teal">Autonomous Agent</span>
+        <div class="feat-name">Solana AI Agent Wallet</div>
+        <div class="feat-role">DeFi · Superteam Nigeria</div>
+        <p class="feat-desc">Autonomous DeFi agent making on-chain BUY/SELL/HOLD decisions every 20 seconds. Published npm SDK compatible with LangChain, AutoGen, and ElizaOS.</p>
+        <div class="stack" style="margin-bottom:1.1rem">
+          <span class="chip">Solana</span><span class="chip">TypeScript</span><span class="chip">LangChain</span><span class="chip">npm SDK</span>
+        </div>
+        <div class="feat-links">
+          <a href="https://solana-ai-agent-wallet.vercel.app/" target="_blank" rel="noopener" class="proj-link proj-link-primary">Live demo →</a>
+          <a href="https://github.com/04-John/Solana-AI-Agent-Wallet" target="_blank" rel="noopener" class="proj-link proj-link-secondary">GitHub →</a>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center; margin-top:2.75rem">
+      <a href="work.html" class="btn btn-ghost">View all projects →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF STRIP -->
+<div>
+  <div class="proof-strip">
+    <div style="text-align:center"><span class="proof-val">5<span class="t">+</span></span><span class="proof-label">years of experience</span></div>
+    <div class="proof-sep"></div>
+    <div style="text-align:center"><span class="proof-val">1.7<span class="t">%</span></span><span class="proof-label">forecast error · live</span></div>
+    <div class="proof-sep"></div>
+    <div style="text-align:center"><span class="proof-val">4</span><span class="proof-label">deployed ML systems</span></div>
+    <div class="proof-sep"></div>
+    <div style="text-align:center"><span class="proof-val">22<span class="t">+</span></span><span class="proof-label">projects across 3 eras</span></div>
+    <div class="proof-sep"></div>
+    <div style="text-align:center"><span class="proof-val">1<span class="t">×</span></span><span class="proof-label">hackathon win</span></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="section" style="text-align:center; padding:5rem 0">
+  <div class="container">
+    <div class="eyebrow reveal" style="justify-content:center">Available for remote work</div>
+    <h2 class="reveal" style="max-width:480px; margin:0 auto 1rem">Let's build something that matters.</h2>
+    <p class="reveal" style="max-width:400px; margin:0 auto 2.5rem">Open to remote ML engineering and data contracts with international teams. $35 to $55/hr. Available immediately.</p>
+    <div class="reveal" style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap">
+      <a href="contact.html" class="btn btn-primary">Get in touch →</a>
+      <a href="journey.html" class="btn btn-ghost">See my journey</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 John Fashola · ML Engineer</span>
+    <div class="footer-links">
+      <a href="https://github.com/04-John" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/john-fashola-67a149228/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://x.com/John_TheAnalyst" target="_blank" rel="noopener">X</a>
+    </div>
+    <div class="footer-status"><div class="status-dot" aria-hidden="true"></div>Available for remote contracts</div>
+  </div>
+</footer>
+
+<style>
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+</style>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

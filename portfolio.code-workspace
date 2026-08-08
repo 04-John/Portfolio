@@ -1,0 +1,22 @@
+{
+  "folders": [{ "path": "." }],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "editor.wordWrap": "on",
+    "liveServer.settings.port": 5500,
+    "liveServer.settings.donotShowInfoMsg": true,
+    "files.associations": { "*.html": "html", "*.css": "css", "*.js": "javascript" },
+    "html.format.indentInnerHtml": true,
+    "editor.linkedEditing": true
+  },
+  "extensions": {
+    "recommendations": [
+      "ritwickdey.LiveServer",
+      "esbenp.prettier-vscode",
+      "formulahendry.auto-rename-tag",
+      "pranaygp.vscode-css-peek",
+      "ecmel.vscode-html-css"
+    ]
+  }
+}

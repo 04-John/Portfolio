@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experience — John Fashola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<style>
+.tl-item { display:grid; grid-template-columns:200px 1fr; gap:3rem; padding:2.75rem 0; border-bottom:0.5px solid var(--border); position:relative; }
+.tl-item:first-child { padding-top:0; }
+.tl-meta {}
+.tl-period { font-family:var(--font-mono); font-size:10.5px; color:var(--muted); letter-spacing:0.06em; line-height:1.6; }
+.tl-now { display:inline-flex; align-items:center; gap:6px; margin-top:8px; font-family:var(--font-mono); font-size:9px; text-transform:uppercase; letter-spacing:0.12em; color:var(--teal); background:var(--teal-faint); border:0.5px solid var(--teal-border); padding:3px 10px; }
+.tl-now::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--teal); animation:pulse 2s infinite; }
+.tl-title { font-family:var(--font-display); font-size:1.2rem; font-weight:700; letter-spacing:-0.02em; color:var(--white); margin-bottom:3px; }
+.tl-company { font-size:13px; color:var(--teal); margin-bottom:1.1rem; }
+.tl-bullets { display:flex; flex-direction:column; gap:7px; margin-bottom:1.25rem; }
+.tl-bullets li { font-size:13.5px; color:var(--muted); padding-left:1.2rem; position:relative; line-height:1.65; }
+.tl-bullets li::before { content:'→'; position:absolute; left:0; color:var(--teal); font-size:10px; top:3px; }
+
+.awards-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1px; background:var(--border); border:0.5px solid var(--border); margin-top:2.25rem; }
+.award-item { background:var(--navy-2); padding:1.85rem; transition:background var(--dur) ease; }
+.award-item:hover { background:var(--navy-3); }
+.award-icon { font-size:1.5rem; margin-bottom:0.85rem; display:block; }
+.award-name { font-family:var(--font-display); font-size:0.95rem; font-weight:600; color:var(--white); margin-bottom:3px; letter-spacing:-0.01em; }
+.award-org  { font-family:var(--font-mono); font-size:9.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--teal); margin-bottom:6px; }
+.award-desc { font-size:12.5px; color:var(--muted); line-height:1.65; }
+
+.certs-list { border:0.5px solid var(--border); margin-top:2.25rem; }
+.cert-item { display:flex; align-items:center; justify-content:space-between; padding:1.1rem 1.4rem; border-bottom:0.5px solid var(--border); transition:background var(--dur) ease; gap:1rem; }
+.cert-item:last-child { border-bottom:none; }
+.cert-item:hover { background:var(--navy-3); }
+.cert-name { font-size:13.5px; font-weight:500; color:var(--white); }
+.cert-org  { font-size:12px; color:var(--muted); margin-top:2px; }
+.cert-year { font-family:var(--font-mono); font-size:11px; color:var(--muted); white-space:nowrap; flex-shrink:0; }
+
+.edu-card { background:var(--navy-3); border:0.5px solid var(--teal-border); padding:1.85rem 2.25rem; display:grid; grid-template-columns:1fr auto; gap:2rem; align-items:center; margin-top:2.25rem; }
+.edu-degree { font-family:var(--font-display); font-size:1.05rem; font-weight:600; color:var(--white); margin-bottom:3px; letter-spacing:-0.01em; }
+.edu-school { font-size:13px; color:var(--teal); margin-bottom:6px; }
+.edu-note   { font-size:12.5px; color:var(--muted); line-height:1.65; }
+.edu-period { font-family:var(--font-mono); font-size:11px; color:var(--muted); white-space:nowrap; text-align:right; }
+
+@media (max-width:768px) {
+  .tl-item { grid-template-columns:1fr; gap:0.5rem; }
+  .edu-card { grid-template-columns:1fr; }
+  .edu-period { text-align:left; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">John<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="journey.html">Journey</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="nav-cta">Hire me</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile">
+    <a href="index.html">Home</a>
+    <a href="work.html">Work</a>
+    <a href="journey.html">Journey</a>
+    <a href="experience.html">Experience</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Hire me</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="eyebrow fade-up-1">Background</div>
+    <h1 class="fade-up-2">Experience.</h1>
+    <p class="fade-up-3">5 years across data analysis, product analytics, and ML engineering. Every role involved shipping real things for real clients or organisations.</p>
+  </div>
+</div>
+
+<!-- WORK HISTORY -->
+<section class="section">
+  <div class="container">
+    <div class="eyebrow reveal">Work history</div>
+    <h2 class="reveal" style="margin-bottom:2.5rem">Where I have worked.</h2>
+
+    <div>
+      <div class="tl-item reveal">
+        <div class="tl-meta">
+          <div class="tl-period">May 2024<br>Present</div>
+          <div class="tl-now">Current</div>
+        </div>
+        <div>
+          <div class="tl-title">Lead Data Analyst and ML Engineer</div>
+          <div class="tl-company">Agrolinking Solutions · Nigeria (Remote)</div>
+          <ul class="tl-bullets">
+            <li>Designed, built, and own the Commodity Intelligence Platform: 5-model ensemble forecasting 17 Nigerian agricultural and livestock commodities across 6 geopolitical zones at 6 horizons in live daily production</li>
+            <li>Achieved 1.7% average forecast error post-validation (reduced from 13.8% raw ensemble error) through a scaling correction framework that cross-validates against Agricome Africa, WFP Nigeria, and NGX</li>
+            <li>Engineered a fully automated 7-step pipeline: ingestion, cleaning, feature engineering (79 features/commodity), training, forecasting, validation, and zonal intelligence</li>
+            <li>Built FastAPI REST API (8 endpoints) consumed by the Agrolinking website dev team, live Streamlit dashboard with light and dark mode, and WhatsApp broadcast alerts for market participants</li>
+            <li>Delivered state-level sourcing intelligence: Ginger in Kaduna 67% cheaper than Lagos, Maize in Kano 62% cheaper</li>
+            <li>Built Power BI and Tableau dashboards integrating ML forecast outputs, contributing to a 20% sales increase within one quarter</li>
+          </ul>
+          <div class="stack">
+            <span class="chip">Python</span><span class="chip">XGBoost</span><span class="chip">LightGBM</span>
+            <span class="chip">Prophet</span><span class="chip">ARIMA</span><span class="chip">FastAPI</span>
+            <span class="chip">Streamlit</span><span class="chip">Power BI</span><span class="chip">Tableau</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-meta"><div class="tl-period">Sep 2025<br>Dec 2025</div></div>
+        <div>
+          <div class="tl-title">Data Engineering Lead</div>
+          <div class="tl-company">StarkLytics · Nigeria (Remote)</div>
+          <ul class="tl-bullets">
+            <li>Built SQL-powered analytics pipeline for StarkNet blockchain transaction monitoring, reducing data retrieval time by 40%</li>
+            <li>Designed PostgreSQL data models with advanced indexing and caching, improving query execution time by 40% on high-volume financial data</li>
+            <li>Won StarkLytics Hackathon: Best Infrastructure Tool (StarkNet Ecosystem). Built a high-performance SQL query sandbox with a custom parser and security features</li>
+          </ul>
+          <div class="stack"><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">Python</span><span class="chip">StarkNet</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-meta"><div class="tl-period">Apr 2025<br>Aug 2025</div></div>
+        <div>
+          <div class="tl-title">Analytics Facilitator</div>
+          <div class="tl-company">TenderDexta · Nigeria (Remote)</div>
+          <ul class="tl-bullets">
+            <li>Led analytics bootcamp for 30+ participants: 95% SQL and Excel proficiency improvement, 30% job placement rate</li>
+            <li>Built Tableau and Excel dashboards for curriculum optimisation, increasing student engagement by 40%</li>
+            <li>Received the Award for Leadership and Contribution to Data Education</li>
+          </ul>
+          <div class="stack"><span class="chip">Tableau</span><span class="chip">Excel</span><span class="chip">SQL</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-meta"><div class="tl-period">Sep 2025</div></div>
+        <div>
+          <div class="tl-title">Data Consultant</div>
+          <div class="tl-company">ClankFun · Nigeria (Remote)</div>
+          <ul class="tl-bullets">
+            <li>Built dashboards and automation processes improving reporting efficiency by 35%</li>
+            <li>Provided insights into user retention patterns and transaction spikes for product decisions</li>
+          </ul>
+          <div class="stack"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Dashboard</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-meta"><div class="tl-period">Aug 2024<br>Sep 2024</div></div>
+        <div>
+          <div class="tl-title">Research Analyst</div>
+          <div class="tl-company">DataRactive · Nigeria (Remote)</div>
+          <ul class="tl-bullets">
+            <li>Reduced data preparation time by 30% and boosted team productivity by 20% through Excel automation and Python scripting</li>
+            <li>Customer behaviour analytics informed new engagement strategies, boosting client satisfaction by 25%</li>
+          </ul>
+          <div class="stack"><span class="chip">Python</span><span class="chip">Excel</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="eyebrow reveal">Recognition</div>
+    <h2 class="reveal" style="margin-bottom:0">Awards and achievements.</h2>
+    <div class="awards-grid">
+      <div class="award-item reveal">
+        <span class="award-icon">◆</span>
+        <div class="award-name">StarkLytics Hackathon Winner</div>
+        <div class="award-org">StarkNet Ecosystem · Sep 2025</div>
+        <p class="award-desc">Best Infrastructure Tool. High-performance SQL query sandbox with custom parser and security features for blockchain transaction analysis on StarkNet.</p>
+      </div>
+      <div class="award-item reveal">
+        <span class="award-icon">◇</span>
+        <div class="award-name">Leadership and Data Education Award</div>
+        <div class="award-org">TenderDexta · 2025</div>
+        <p class="award-desc">Led analytics bootcamp achieving 95% proficiency improvement and 30% job placement rate across 30+ participants.</p>
+      </div>
+      <div class="award-item reveal">
+        <span class="award-icon">◈</span>
+        <div class="award-name">DataCamp Scholarship</div>
+        <div class="award-org">Data Community Africa · 2026</div>
+        <p class="award-desc">Competitive scholarship for the Data Engineering and ML track. Maintaining practical grounding in Python fundamentals alongside production ML work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section">
+  <div class="container">
+    <div class="eyebrow reveal">Education</div>
+    <h2 class="reveal" style="margin-bottom:0">Academic background.</h2>
+    <div class="edu-card reveal">
+      <div>
+        <div class="edu-degree">B.Sc. Criminology</div>
+        <div class="edu-school">Federal University Oye-Ekiti (FUOYE) · Final Year</div>
+        <p class="edu-note">Quantitative research methods, crime analysis, statistical analysis, and data-driven policy. This background directly informs the crime analytics platform in development and gives a domain advantage that most ML engineers do not have.</p>
+      </div>
+      <div class="edu-period">Oct 2022<br>Jul 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="eyebrow reveal">Certifications</div>
+    <h2 class="reveal" style="margin-bottom:0">Credentials.</h2>
+    <div class="certs-list">
+      <div class="cert-item reveal"><div><div class="cert-name">DataCamp: Data Engineering and ML Track</div><div class="cert-org">Data Community Africa Scholarship</div></div><div class="cert-year">2026</div></div>
+      <div class="cert-item reveal"><div><div class="cert-name">IBM Data Science Professional Certificate</div><div class="cert-org">IBM and Coursera</div></div><div class="cert-year">Apr 2023</div></div>
+      <div class="cert-item reveal"><div><div class="cert-name">Google Data Analytics Certificate</div><div class="cert-org">Google and Coursera</div></div><div class="cert-year">Sep 2021</div></div>
+      <div class="cert-item reveal"><div><div class="cert-name">Data Analytics Nanodegree</div><div class="cert-org">Udacity</div></div><div class="cert-year">Jan 2021</div></div>
+      <div class="cert-item reveal"><div><div class="cert-name">Data Science Certification</div><div class="cert-org">CoLab</div></div><div class="cert-year">Nov 2022</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 John Fashola · ML Engineer</span>
+    <div class="footer-links">
+      <a href="https://github.com/04-John" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/john-fashola-67a149228/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://x.com/John_TheAnalyst" target="_blank" rel="noopener">X</a>
+    </div>
+    <div class="footer-status"><div class="status-dot" aria-hidden="true"></div>Available for remote contracts</div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

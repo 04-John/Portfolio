@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — John Fashola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<style>
+.bio-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 5rem;
+  align-items: start;
+}
+
+.bio-body p {
+  font-size: 1.05rem;
+  color: var(--muted);
+  line-height: 1.85;
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+}
+
+.bio-body p strong { color: var(--white); font-weight: 500; }
+.bio-body p .teal  { color: var(--teal); }
+
+.bio-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  position: sticky;
+  top: 86px;
+}
+
+.aside-card {
+  background: var(--navy-2);
+  border: 0.5px solid var(--border);
+  padding: 1.4rem;
+  border-radius: var(--radius-lg);
+}
+
+.aside-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--teal);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.aside-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 0.5px solid var(--border);
+}
+.aside-stat:last-child { border-bottom: none; }
+.aside-stat-label { font-size: 12px; color: var(--muted); }
+.aside-stat-val {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: -0.02em;
+}
+
+.aside-list { display: flex; flex-direction: column; gap: 8px; }
+.aside-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.aside-list-item::before {
+  content: '';
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--teal);
+  opacity: 0.5;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.aside-link {
+  font-size: 12.5px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--dur) ease;
+  display: block;
+  padding: 5px 0;
+  border-bottom: 0.5px solid var(--border);
+}
+.aside-link:last-child { border-bottom: none; }
+.aside-link:hover { color: var(--teal); }
+
+/* ── PHILOSOPHY ── */
+.philo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 0.5px solid var(--border);
+}
+
+.philo-item {
+  padding: 2.25rem;
+  border-right: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border);
+  transition: background var(--dur) ease;
+}
+.philo-item:hover { background: var(--navy-3); }
+.philo-item:nth-child(2n) { border-right: none; }
+.philo-item:nth-last-child(-n+2) { border-bottom: none; }
+
+.philo-num  { font-family: var(--font-mono); font-size: 9.5px; color: var(--teal); letter-spacing: 0.1em; margin-bottom: 0.85rem; opacity: 0.6; }
+.philo-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+.philo-desc  { font-size: 13px; color: var(--muted); line-height: 1.75; }
+
+/* ── SKILLS ── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 0.5px solid var(--border);
+}
+
+.skill-group {
+  background: var(--navy);
+  padding: 1.85rem;
+  transition: background var(--dur) ease;
+}
+.skill-group:hover { background: var(--navy-3); }
+
+.skill-group-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--teal);
+  margin-bottom: 1.1rem;
+  display: block;
+}
+
+.skill-entry {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 9px;
+}
+
+.skill-name { font-size: 12.5px; color: var(--muted); flex: 1; }
+
+.skill-bar-wrap {
+  width: 72px; height: 2px;
+  background: var(--border-2);
+  flex-shrink: 0;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.skill-bar {
+  height: 100%;
+  background: var(--teal);
+  border-radius: 1px;
+  width: 0;
+  transition: width 1.1s var(--ease);
+}
+
+/* ── DOMAIN CARDS ── */
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.domain-card {
+  background: var(--navy-2);
+  border: 0.5px solid var(--border);
+  padding: 1.85rem;
+  border-radius: var(--radius-lg);
+  transition: border-color var(--dur) ease, background var(--dur) ease;
+}
+.domain-card:hover { border-color: var(--teal-border); background: var(--navy-3); }
+.domain-icon  { font-size: 1.25rem; margin-bottom: 0.85rem; display: block; line-height: 1; }
+.domain-name  { font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 0.4rem; letter-spacing: -0.01em; }
+.domain-desc  { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+
+@media (max-width: 1024px) {
+  .bio-grid    { grid-template-columns: 1fr; }
+  .bio-aside   { position: static; }
+  .domain-grid { grid-template-columns: 1fr 1fr; }
+  .philo-grid  { grid-template-columns: 1fr; }
+  .philo-item  { border-right: none; }
+  .philo-item:nth-last-child(-n+2) { border-bottom: 0.5px solid var(--border); }
+  .philo-item:last-child { border-bottom: none; }
+}
+
+@media (max-width: 640px) {
+  .domain-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">John<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="journey.html">Journey</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="nav-cta">Hire me</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile">
+    <a href="index.html">Home</a>
+    <a href="work.html">Work</a>
+    <a href="journey.html">Journey</a>
+    <a href="experience.html">Experience</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Hire me</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="eyebrow fade-up-1">The person behind the work</div>
+    <h1 class="fade-up-2">About me.</h1>
+    <p class="fade-up-3">Self-taught ML engineer. 22 years old. Based in Abuja, Nigeria. 5 years across data analysis, product analytics, and ML engineering.</p>
+  </div>
+</div>
+
+<!-- BIO -->
+<section class="section">
+  <div class="container">
+    <div class="bio-grid">
+      <div class="bio-body">
+        <div class="eyebrow reveal">Background</div>
+
+        <p class="reveal">
+          I am a <strong>self-taught ML engineer</strong> based in Abuja, Nigeria. I did not start here.
+          I started in 2021 learning SQL, Excel, and Python basics, building dashboards, and doing exploratory
+          analysis on any dataset I could find. That grounding is why I can do what I do now.
+        </p>
+
+        <p class="reveal">
+          Currently I serve as <strong>Lead Data Analyst and ML Engineer at Agrolinking Solutions</strong>,
+          where I designed and own a production commodity intelligence system that forecasts
+          17 agricultural markets with <span class="teal">1.7% average error</span>.
+          That number did not happen by accident. It happened because five years of analytical
+          rigour taught me how to interrogate data before trusting a model's output.
+        </p>
+
+        <p class="reveal">
+          My academic background is in <strong>Criminology</strong> at Federal University Oye-Ekiti,
+          which I finish in 2026. It sounds like an unusual combination. It is not.
+          Quantitative research methods, crime analysis, statistical analysis, and data-driven policy
+          are the same skills that make a good ML engineer. My crime analytics platform is the most
+          direct expression of that intersection.
+        </p>
+
+        <p class="reveal">
+          I use <strong>AI tooling deliberately</strong>, primarily Claude, as a core part of how I build.
+          I am transparent about this because I think the conversation around it is mostly wrong.
+          The output is a 5-model production platform running in live daily deployment.
+          The skill is in system design, knowing when a model is wrong, and shipping things
+          that work. I stay grounded in fundamentals through ongoing coursework so I never
+          lose grip on what I am building on top of.
+        </p>
+
+        <p class="reveal">
+          I am drawn to <strong>high-stakes domains</strong> where ML accuracy is not just a benchmark
+          number but has real consequences. Agricultural markets where a bad forecast costs
+          a farmer a season's income. Payment corridors where a missed failure costs a fintech
+          company client trust. Law enforcement where a missed pattern is a missed intervention.
+          That context sharpens everything.
+        </p>
+
+        <p class="reveal">
+          Outside of work: I train at the gym seriously. I watch films. I think in systems.
+          I am not a social media person but I post on X when I have something real to say.
+        </p>
+
+        <hr class="divider reveal">
+
+        <div class="eyebrow reveal">On working together</div>
+        <p class="reveal">
+          I am available for <strong>remote ML engineering and data contracts</strong> with international teams
+          at $35 to $55 per hour. I work well on problems that have real stakes, unclear paths,
+          and require both technical depth and good judgment. I figure things out and I ship.
+          If you have a hard ML problem and a timeline, let's talk.
+        </p>
+      </div>
+
+      <div class="bio-aside reveal">
+        <div class="aside-card">
+          <span class="aside-label">Quick facts</span>
+          <div>
+            <div class="aside-stat"><span class="aside-stat-label">Age</span><span class="aside-stat-val">22</span></div>
+            <div class="aside-stat"><span class="aside-stat-label">Location</span><span class="aside-stat-val" style="font-size:0.85rem">Abuja, Nigeria</span></div>
+            <div class="aside-stat"><span class="aside-stat-label">Experience</span><span class="aside-stat-val">5+ years</span></div>
+            <div class="aside-stat"><span class="aside-stat-label">Availability</span><span class="aside-stat-val" style="font-size:0.85rem;color:var(--teal)">Immediate</span></div>
+            <div class="aside-stat"><span class="aside-stat-label">Rate</span><span class="aside-stat-val" style="font-size:0.85rem">$35 to $55/hr</span></div>
+            <div class="aside-stat"><span class="aside-stat-label">Timezone</span><span class="aside-stat-val" style="font-size:0.85rem">WAT (UTC+1)</span></div>
+          </div>
+        </div>
+
+        <div class="aside-card">
+          <span class="aside-label">Currently</span>
+          <div class="aside-list">
+            <div class="aside-list-item">Lead ML Engineer at Agrolinking Solutions</div>
+            <div class="aside-list-item">Building crime analytics platform for law enforcement</div>
+            <div class="aside-list-item">DataCamp scholarship, Data Engineering and ML track</div>
+            <div class="aside-list-item">Final year B.Sc. Criminology at FUOYE</div>
+          </div>
+        </div>
+
+        <div class="aside-card">
+          <span class="aside-label">Find me</span>
+          <a href="https://github.com/04-John" target="_blank" rel="noopener" class="aside-link">GitHub / 04-John</a>
+          <a href="https://www.linkedin.com/in/john-fashola-67a149228/" target="_blank" rel="noopener" class="aside-link">LinkedIn / john-fashola</a>
+          <a href="https://x.com/John_TheAnalyst" target="_blank" rel="noopener" class="aside-link">X / @John_TheAnalyst</a>
+          <a href="mailto:fashjohn04@gmail.com" class="aside-link">fashjohn04@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="eyebrow reveal">How I work</div>
+    <h2 class="reveal" style="margin-bottom:2.5rem">Working philosophy.</h2>
+    <div class="philo-grid">
+      <div class="philo-item reveal">
+        <div class="philo-num">01</div>
+        <div class="philo-title">The analyst background is a technical advantage</div>
+        <p class="philo-desc">Five years of reading data before modelling it means I know when a model is wrong before the metrics catch up. I do not just run pipelines. I interrogate the output.</p>
+      </div>
+      <div class="philo-item reveal">
+        <div class="philo-num">02</div>
+        <div class="philo-title">Deploy first. Optimise from production</div>
+        <p class="philo-desc">A deployed model with 5% error beats a perfect model that never shipped. The Agrolinking platform runs daily in production. FRIDAY is live on Vercel. Shipping is the discipline.</p>
+      </div>
+      <div class="philo-item reveal">
+        <div class="philo-num">03</div>
+        <div class="philo-title">AI tooling is a methodology, not a shortcut</div>
+        <p class="philo-desc">I use Claude to build production ML systems. The output is 1.7% forecast error on 17 commodities in live production. The skill is system design and knowing when the output is wrong.</p>
+      </div>
+      <div class="philo-item reveal">
+        <div class="philo-num">04</div>
+        <div class="philo-title">Domain context changes the model</div>
+        <p class="philo-desc">ML for Nigerian agricultural markets is not the same problem as ML for US equity prices even if the algorithms are similar. Understanding data sparsity, offline constraints, and the actual user produces better systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOMAINS -->
+<section class="section">
+  <div class="container">
+    <div class="eyebrow reveal">Focus areas</div>
+    <h2 class="reveal" style="margin-bottom:2.25rem">Domains I know deeply.</h2>
+    <div class="domain-grid">
+      <div class="domain-card reveal">
+        <span class="domain-icon">⬡</span>
+        <div class="domain-name">Fintech and Payment Infrastructure</div>
+        <p class="domain-desc">Liquidity prediction, transaction failure detection, corridor analytics, and ML-powered decision systems for African payment networks.</p>
+      </div>
+      <div class="domain-card reveal">
+        <span class="domain-icon">◈</span>
+        <div class="domain-name">DeFi and Blockchain Analytics</div>
+        <p class="domain-desc">Autonomous on-chain agents, wallet intelligence, blockchain transaction monitoring, and data infrastructure for DeFi protocols. Dune Analytics experience from Phase 2.</p>
+      </div>
+      <div class="domain-card reveal">
+        <span class="domain-icon">◎</span>
+        <div class="domain-name">Agricultural Intelligence</div>
+        <p class="domain-desc">Commodity price forecasting, multi-model ensembles, harvest-cycle seasonality, and market arbitrage analytics for African agricultural markets.</p>
+      </div>
+      <div class="domain-card reveal">
+        <span class="domain-icon">◉</span>
+        <div class="domain-name">Public Safety Analytics</div>
+        <p class="domain-desc">Crime pattern detection, predictive modelling for law enforcement. Criminology academic background that most ML engineers do not have.</p>
+      </div>
+      <div class="domain-card reveal">
+        <span class="domain-icon">◫</span>
+        <div class="domain-name">Product Analytics</div>
+        <p class="domain-desc">User retention modelling, churn prediction, engagement scoring, and cohort analytics for digital products in blockchain and fintech.</p>
+      </div>
+      <div class="domain-card reveal">
+        <span class="domain-icon">◪</span>
+        <div class="domain-name">Fraud Detection and Anomaly ML</div>
+        <p class="domain-desc">Clustering-based anomaly detection, cross-population statistical comparison, and near real-time scoring for ad fraud and transaction fraud.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="eyebrow reveal">Technical stack</div>
+    <h2 class="reveal" style="margin-bottom:2.25rem">Skills breakdown.</h2>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <span class="skill-group-label">ML and Modelling</span>
+        <div class="skill-entry"><span class="skill-name">XGBoost and LightGBM</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="93"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Time Series (ARIMA, Prophet)</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="88"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Ensemble methods</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="90"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">SHAP explainability</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="83"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Clustering (HDBSCAN, DBSCAN)</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="78"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">scikit-learn</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="86"></div></div></div>
+      </div>
+      <div class="skill-group reveal">
+        <span class="skill-group-label">Engineering</span>
+        <div class="skill-entry"><span class="skill-name">Python</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="92"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">FastAPI</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="86"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">React and TypeScript</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="74"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">SQL and PostgreSQL</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="85"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Streamlit</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="88"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">pytest</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="78"></div></div></div>
+      </div>
+      <div class="skill-group reveal">
+        <span class="skill-group-label">Data and BI</span>
+        <div class="skill-entry"><span class="skill-name">Power BI</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="82"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Tableau</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="80"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Pandas and NumPy</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="91"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Feature engineering</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="88"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Dune Analytics and TrinoSQL</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="76"></div></div></div>
+      </div>
+      <div class="skill-group reveal">
+        <span class="skill-group-label">Blockchain and AI</span>
+        <div class="skill-entry"><span class="skill-name">Solana and Web3</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="73"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">LangChain</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="71"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">LLM integration (Claude API)</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="85"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Prompt engineering</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="92"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">npm SDK development</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="70"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 John Fashola · ML Engineer</span>
+    <div class="footer-links">
+      <a href="https://github.com/04-John" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/john-fashola-67a149228/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://x.com/John_TheAnalyst" target="_blank" rel="noopener">X</a>
+    </div>
+    <div class="footer-status"><div class="status-dot" aria-hidden="true"></div>Available for remote contracts</div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+  const bars = document.querySelectorAll('.skill-bar');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        setTimeout(() => { e.target.style.width = e.target.dataset.width + '%'; }, 200);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => obs.observe(b));
+</script>
+</body>
+</html>

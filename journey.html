@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journey — John Fashola</title>
+<meta name="description" content="5 years from data analyst to ML engineer. The full story of how John Fashola transitioned across data analysis, product analytics, on-chain analytics, and ML engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<style>
+/* ── TIMELINE SPINE ── */
+.timeline-wrap {
+  position: relative;
+  padding-left: 0;
+}
+
+.era {
+  position: relative;
+  padding: 5rem 0;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.era:last-child { border-bottom: none; }
+
+.era-header {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 4rem;
+  align-items: start;
+  margin-bottom: 3rem;
+}
+
+.era-meta {}
+
+.era-period {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.6rem;
+}
+
+.era-phase {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+}
+
+.era-summary {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.era-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 1rem;
+}
+
+.era-insight {
+  background: var(--teal-faint);
+  border: 0.5px solid var(--teal-border);
+  border-left: 2px solid var(--teal);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  color: var(--white-2);
+  line-height: 1.7;
+  font-style: italic;
+}
+
+/* ── ERA PROJECT GRID ── */
+.era-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 0.5px solid var(--border);
+}
+
+.era-proj {
+  background: var(--navy-2);
+  padding: 1.5rem;
+  transition: background var(--dur) ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.era-proj:hover { background: var(--navy-3); }
+
+.era-proj::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1.5px;
+  background: var(--teal);
+  opacity: 0;
+  transition: opacity var(--dur) ease;
+}
+
+.era-proj:hover::before { opacity: 1; }
+
+.era-proj-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+
+.era-proj-desc {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 0.85rem;
+}
+
+.era-proj-link {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--teal);
+  text-decoration: none;
+  transition: opacity var(--dur) ease;
+}
+
+.era-proj-link:hover { opacity: 0.7; }
+
+/* ── ERA BADGE ── */
+.era-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  padding: 4px 12px;
+  border-radius: 2px;
+  margin-bottom: 1.25rem;
+}
+
+.era-badge-1 { background: rgba(255,255,255,0.05); color: var(--white-2); border: 0.5px solid var(--border-2); }
+.era-badge-2 { background: rgba(147,112,219,0.08); color: #a78bfa; border: 0.5px solid rgba(147,112,219,0.2); }
+.era-badge-3 { background: var(--teal-faint); color: var(--teal); border: 0.5px solid var(--teal-border); }
+
+/* ── TRANSITION ARROW ── */
+.transition-note {
+  background: var(--navy-2);
+  border: 0.5px solid var(--border);
+  border-left: 2px solid var(--amber);
+  padding: 1.25rem 1.5rem;
+  margin: 2.5rem 0;
+  border-radius: var(--radius);
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.transition-icon {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.transition-text {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.transition-text strong { color: var(--white); }
+
+/* ── NUMBERS BAR ── */
+.era-numbers {
+  display: flex;
+  gap: 0;
+  border: 0.5px solid var(--border);
+  background: var(--navy-3);
+  margin-bottom: 2.5rem;
+  width: fit-content;
+}
+
+.era-num {
+  padding: 1rem 1.5rem;
+  border-right: 0.5px solid var(--border);
+  text-align: center;
+}
+
+.era-num:last-child { border-right: none; }
+
+.era-num-val {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  display: block;
+}
+
+.era-num-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-top: 4px;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .era-header { grid-template-columns: 1fr; gap: 1.5rem; }
+  .era-numbers { flex-wrap: wrap; width: 100%; }
+  .era-num { flex: 1; min-width: 100px; border-bottom: 0.5px solid var(--border); }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">John<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="journey.html">Journey</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="nav-cta">Hire me</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile">
+    <a href="index.html">Home</a>
+    <a href="work.html">Work</a>
+    <a href="journey.html">Journey</a>
+    <a href="experience.html">Experience</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Hire me</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <div class="eyebrow fade-up-1">5 years · 3 phases · 1 direction</div>
+    <h1 class="fade-up-2">The journey.</h1>
+    <p class="fade-up-3">
+      I did not start as an ML engineer. I started as someone who wanted to understand data.
+      Every phase of the last 5 years built something the next phase needed.
+      This is how a data analyst becomes an ML engineer who actually understands what the model is doing.
+    </p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="timeline-wrap">
+
+    <!-- ═══ ERA 1: DATA ANALYST ═══ -->
+    <div class="era">
+      <div class="era-header reveal">
+        <div class="era-meta">
+          <div class="era-badge era-badge-1">Phase 01</div>
+          <div class="era-period">2021 to 2023</div>
+          <div class="era-phase">Data Analyst</div>
+          <p class="era-summary">
+            Started from first principles. SQL, Excel, Python basics, and Jupyter notebooks.
+            The work was exploratory analysis, dashboard building, and learning how to ask the right questions
+            before touching any data. This phase produced 15 plus projects across crime analytics, sports,
+            retail, health, entertainment, and social media.
+          </p>
+          <div class="era-skills" style="margin-top:1rem">
+            <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Excel</span>
+            <span class="chip">Jupyter</span><span class="chip">Tableau</span><span class="chip">Power BI</span>
+            <span class="chip">Looker Studio</span><span class="chip">Pandas</span><span class="chip">NumPy</span>
+            <span class="chip">Matplotlib</span><span class="chip">MySQL</span>
+          </div>
+        </div>
+        <div>
+          <div class="era-numbers">
+            <div class="era-num"><span class="era-num-val">15+</span><span class="era-num-label">projects</span></div>
+            <div class="era-num"><span class="era-num-val">5</span><span class="era-num-label">domains</span></div>
+            <div class="era-num"><span class="era-num-val">4</span><span class="era-num-label">BI tools</span></div>
+          </div>
+          <div class="era-insight">
+            "The analytical instinct built here is what separates ML engineers who understand their models
+            from those who just run notebooks. Every EDA I do on a new dataset today is faster because
+            of the hours I spent in Excel pivot tables in 2021."
+          </div>
+        </div>
+      </div>
+
+      <div class="era-projects">
+        <div class="era-proj reveal">
+          <div class="era-proj-name">USA Crime Analysis</div>
+          <p class="era-proj-desc">Comprehensive analysis of crime data across the United States. Data cleaning, exploratory analysis, and pattern identification across states and cities. Directly precedes the crime analytics platform in development.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">Python</span><span class="chip">Jupyter</span><span class="chip">Crime Analytics</span></div>
+          <a href="https://github.com/04-John" target="_blank" rel="noopener" class="era-proj-link">View on GitHub →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <div class="era-proj-name">Adventure Works Sales Analysis</div>
+          <p class="era-proj-desc">Comprehensive sales analysis of the Adventure Works dataset with interactive dashboard. Revenue, profit margins, and transactions across yearly, monthly, and country-based trends.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">Excel</span><span class="chip">Sales Analytics</span><span class="chip">Business Intelligence</span></div>
+          <a href="https://github.com/04-John" target="_blank" rel="noopener" class="era-proj-link">View on GitHub →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <div class="era-proj-name">Water Quality Predictor</div>
+          <p class="era-proj-desc">ML project predicting river water dissolved oxygen levels. Includes data preprocessing, feature engineering, outlier detection, and Random Forest optimisation. First real ML model.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">Python</span><span class="chip">Machine Learning</span><span class="chip">Environmental</span></div>
+          <a href="https://github.com/04-John" target="_blank" rel="noopener" class="era-proj-link">View on GitHub →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <div class="era-proj-name">Walmart Sales Analysis</div>
+          <p class="era-proj-desc">Exploration of Walmart sales data to understand top performing branches, products, sales trends, and customer behaviour for improved sales strategies.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">MySQL</span><span class="chip">Retail Analytics</span><span class="chip">Sales Strategy</span></div>
+          <a href="https://github.com/04-John" target="_blank" rel="noopener" class="era-proj-link">View on GitHub →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <div class="era-proj-name">Batsman Performance Dashboard</div>
+          <p class="era-proj-desc">Sports analytics dashboard analysing cricket batsman performance metrics, statistics, and comparative analysis across different matches and sessions.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">Tableau</span><span class="chip">Sports Analytics</span></div>
+          <a href="https://public.tableau.com/app/profile/john.fashola/viz/BatsmanPerformance_16747947258510/BatsmanPerformance" target="_blank" rel="noopener" class="era-proj-link">View on Tableau →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <div class="era-proj-name">COVID-19 Dashboard</div>
+          <p class="era-proj-desc">Comprehensive COVID-19 analytics dashboard tracking pandemic metrics, vaccination rates, and regional impact analysis with real-time data visualisation.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">Tableau</span><span class="chip">Public Health</span><span class="chip">Pandemic Analytics</span></div>
+          <a href="https://public.tableau.com/app/profile/john.fashola/viz/CovidDashboard_16704186275310/CovidDashboard" target="_blank" rel="noopener" class="era-proj-link">View on Tableau →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <div class="era-proj-name">Spotify Stream Analysis</div>
+          <p class="era-proj-desc">Analysis of song performance and characteristics in a music streaming context. Examines streams, danceability, and valence to understand trends and factors influencing popularity.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">Excel</span><span class="chip">SQL Server</span><span class="chip">Music Analytics</span></div>
+          <a href="https://github.com/04-John" target="_blank" rel="noopener" class="era-proj-link">View on GitHub →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <div class="era-proj-name">Data Professional Survey Breakdown</div>
+          <p class="era-proj-desc">Comprehensive analysis of data professional survey responses examining industry trends, salary distributions, job satisfaction, and career progression patterns across different data roles.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">Power BI</span><span class="chip">Survey Analysis</span></div>
+          <a href="https://github.com/04-John" target="_blank" rel="noopener" class="era-proj-link">View on GitHub →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <div class="era-proj-name">Ford GoBike Analysis</div>
+          <p class="era-proj-desc">Analysis of bike-sharing data focusing on ride frequency by gender, user type relationships, and member demographics using advanced visualisation techniques.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">Python</span><span class="chip">Jupyter</span><span class="chip">Transportation Analytics</span></div>
+          <a href="https://github.com/04-John" target="_blank" rel="noopener" class="era-proj-link">View on GitHub →</a>
+        </div>
+      </div>
+
+      <div class="transition-note reveal" style="margin-top:2.5rem">
+        <span class="transition-icon">Transition</span>
+        <p class="transition-text">
+          <strong>What changed:</strong> After 2 years of analytical work, the questions I was asking started outgrowing what dashboards could answer. How do you not just describe what happened but predict what will happen next? That question pulled me toward blockchain data and product analytics, where the feedback loops are faster and the data is richer.
+        </p>
+      </div>
+    </div>
+
+    <!-- ═══ ERA 2: ON-CHAIN AND PRODUCT ANALYST ═══ -->
+    <div class="era section-alt" style="margin:0 calc(-1 * var(--pad-page)); padding-left:var(--pad-page); padding-right:var(--pad-page)">
+      <div class="era-header reveal">
+        <div class="era-meta">
+          <div class="era-badge era-badge-2">Phase 02</div>
+          <div class="era-period">2023 to 2024</div>
+          <div class="era-phase">Product and On-Chain Analyst</div>
+          <p class="era-summary">
+            Moved into DeFi and blockchain analytics via Dune, TrinoSQL, and on-chain data.
+            This phase meant learning to read protocol behaviour, track liquidity, analyse trading bots,
+            and understand how decentralised systems generate data differently from traditional databases.
+            Also built developer tools during this period.
+          </p>
+          <div class="era-skills" style="margin-top:1rem">
+            <span class="chip">TrinoSQL</span><span class="chip">Dune Analytics</span><span class="chip">PostgreSQL</span>
+            <span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">CSS</span>
+            <span class="chip">HTML</span><span class="chip">JavaScript</span><span class="chip">Solana</span>
+            <span class="chip">Base blockchain</span><span class="chip">DeFi</span>
+          </div>
+        </div>
+        <div>
+          <div class="era-numbers">
+            <div class="era-num"><span class="era-num-val">5</span><span class="era-num-label">onchain projects</span></div>
+            <div class="era-num"><span class="era-num-val">3</span><span class="era-num-label">live dune dashboards</span></div>
+            <div class="era-num"><span class="era-num-val">3</span><span class="era-num-label">chains analysed</span></div>
+          </div>
+          <div class="era-insight">
+            "On-chain data is unforgiving. There are no null values someone forgot to fill in, no
+            sampling errors, no survey bias. Every transaction happened or it did not.
+            Learning to analyse it trained a precision in data interpretation that carries directly into
+            how I validate ML models today."
+          </div>
+        </div>
+      </div>
+
+      <div class="era-projects">
+        <div class="era-proj reveal">
+          <div class="era-proj-name">Aerodrome Dashboard</div>
+          <p class="era-proj-desc">Decentralised exchange protocol dashboard built on Base blockchain. Addresses key challenges in DEX design including sustainable growth, liquidity provision, and stakeholder incentive balancing.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">TrinoSQL</span><span class="chip">Dune</span><span class="chip">Base</span><span class="chip">DEX Analytics</span></div>
+          <a href="https://dune.com/_john_/aerodrome-dashboard" target="_blank" rel="noopener" class="era-proj-link">View on Dune →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <div class="era-proj-name">ClankFun Analytics</div>
+          <p class="era-proj-desc">Analytics dashboard for a decentralised platform on Base blockchain designed as a jump.fun equivalent for meme coins. Enables discovery, launch, and trading of fan-launched meme coins.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">TrinoSQL</span><span class="chip">Python</span><span class="chip">Dune</span><span class="chip">Meme Coins</span></div>
+          <a href="https://dune.com/_john_/clankfun" target="_blank" rel="noopener" class="era-proj-link">View on Dune →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <div class="era-proj-name">OdinBot Performance Analysis</div>
+          <p class="era-proj-desc">Performance analysis of a Solana-based copy-trading bot claiming to be the fastest in its category, with up to 30% of trades landing in the same block as the copied wallet.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">TrinoSQL</span><span class="chip">Dune</span><span class="chip">Solana</span><span class="chip">Trading Bots</span></div>
+          <a href="https://dune.com/_john_/odin-bot-performance-dashboard" target="_blank" rel="noopener" class="era-proj-link">View on Dune →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <div class="era-proj-name">Uniswap V2 Analysis</div>
+          <p class="era-proj-desc">Comprehensive analysis of Uniswap V2 decentralised exchange protocol, focusing on the Factory contract and automated market making mechanisms for ERC-20 token swaps.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">TrinoSQL</span><span class="chip">Dune</span><span class="chip">Uniswap</span><span class="chip">DeFi</span></div>
+          <a href="https://dune.com/_john_/uniswap-v2-paircreated-dashboard" target="_blank" rel="noopener" class="era-proj-link">View on Dune →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <div class="era-proj-name">StarkLytics Infrastructure Tool</div>
+          <p class="era-proj-desc">High-performance query sandbox for StarkNet blockchain transaction analysis. Custom SQL parser, security features, and indexing systems. Won Best Infrastructure Tool at the StarkLytics Hackathon.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">Python</span><span class="chip">PostgreSQL</span><span class="chip">SQL</span><span class="chip">StarkNet</span></div>
+          <a href="https://github.com/04-John" target="_blank" rel="noopener" class="era-proj-link">View on GitHub →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <div class="era-proj-name">EverythingData Ad Dashboard</div>
+          <p class="era-proj-desc">Development of high-performance ad dashboard templates for Microsoft Ads, LinkedIn Ads, and Snapchat Ads, built in collaboration with EverythingData.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">Excel</span><span class="chip">Python</span><span class="chip">Looker Studio</span><span class="chip">Ad Analytics</span></div>
+          <a href="https://github.com/04-John" target="_blank" rel="noopener" class="era-proj-link">View on GitHub →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <div class="era-proj-name">Neura — AI DeFi Aggregator</div>
+          <p class="era-proj-desc">AI-enhanced automated DeFi aggregator for the Polygon ecosystem. Pools user funds into smart vaults that automatically rebalance across protocols like Aave, QuickSwap, and Balancer.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">TypeScript</span><span class="chip">CSS</span><span class="chip">HTML</span><span class="chip">DeFi</span></div>
+          <a href="https://github.com/04-John" target="_blank" rel="noopener" class="era-proj-link">View on GitHub →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <div class="era-proj-name">Vibe-Heist</div>
+          <p class="era-proj-desc">Multiplayer Web3 raid game on Solana where players raid AI-guarded vaults using meme distractions, place SOL bets, and mint legendary NFTs as trophies. Combined Solana blockchain with AI-powered guards.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">TypeScript</span><span class="chip">CSS</span><span class="chip">Solana</span><span class="chip">Web3</span><span class="chip">Gaming</span></div>
+          <a href="https://github.com/04-John" target="_blank" rel="noopener" class="era-proj-link">View on GitHub →</a>
+        </div>
+      </div>
+
+      <div class="transition-note reveal" style="margin-top:2.5rem">
+        <span class="transition-icon">Transition</span>
+        <p class="transition-text">
+          <strong>What changed:</strong> The deeper I went into on-chain data, the more I wanted to predict behaviour rather than just measure it. The Water Quality Predictor in Phase 1 had shown me that ML could answer questions dashboards cannot. By mid-2024 that question became impossible to ignore. I joined Agrolinking and committed fully to ML engineering.
+        </p>
+      </div>
+    </div>
+
+    <!-- ═══ ERA 3: ML ENGINEER ═══ -->
+    <div class="era">
+      <div class="era-header reveal">
+        <div class="era-meta">
+          <div class="era-badge era-badge-3">Phase 03</div>
+          <div class="era-period">2024 to Present</div>
+          <div class="era-phase">ML Engineer</div>
+          <p class="era-summary">
+            Everything clicked. The analytical rigour from Phase 1, the systems thinking from Phase 2,
+            and a production ML engineering role at Agrolinking Solutions where I had to deliver
+            real accuracy numbers on real data for real clients. Four production-deployed ML systems.
+            1.7% average forecast error. And a crime analytics platform in development that brings
+            the whole journey full circle.
+          </p>
+          <div class="era-skills" style="margin-top:1rem">
+            <span class="chip">XGBoost</span><span class="chip">LightGBM</span><span class="chip">Prophet</span>
+            <span class="chip">ARIMA</span><span class="chip">Holt-Winters</span><span class="chip">SHAP</span>
+            <span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">TypeScript</span>
+            <span class="chip">Streamlit</span><span class="chip">scikit-learn</span><span class="chip">LangChain</span>
+            <span class="chip">Solana</span><span class="chip">pytest</span><span class="chip">Render</span><span class="chip">Vercel</span>
+          </div>
+        </div>
+        <div>
+          <div class="era-numbers">
+            <div class="era-num"><span class="era-num-val">4</span><span class="era-num-label">ML systems deployed</span></div>
+            <div class="era-num"><span class="era-num-val">1.7%</span><span class="era-num-label">avg forecast error</span></div>
+            <div class="era-num"><span class="era-num-val">17</span><span class="era-num-label">commodities live</span></div>
+          </div>
+          <div class="era-insight">
+            "The transition narrative is not a weakness. It is a technical advantage. I know how to
+            analyse data before I model it, how to explain results to non-technical stakeholders,
+            and how on-chain systems behave in ways that pure ML engineers with no analytics background
+            do not. Every phase built something the next phase needed."
+          </div>
+        </div>
+      </div>
+
+      <div class="era-projects">
+        <div class="era-proj reveal" style="border-top:1.5px solid var(--teal)">
+          <span class="tag tag-teal tag-live" style="margin-bottom:0.75rem">Live in production</span>
+          <div class="era-proj-name">Agrolinking Commodity Intelligence Platform</div>
+          <p class="era-proj-desc">5-model ensemble (ARIMA, Prophet, Holt-Winters, XGBoost, LightGBM) forecasting 17 Nigerian commodities with 1.7% average error. FastAPI, Streamlit, WhatsApp alerts, daily automated pipeline.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">XGBoost</span><span class="chip">LightGBM</span><span class="chip">Prophet</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span></div>
+          <a href="https://agrolinking-intelligence-api.onrender.com/docs" target="_blank" rel="noopener" class="era-proj-link">Live API →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <span class="tag tag-teal tag-live" style="margin-bottom:0.75rem">Deployed</span>
+          <div class="era-proj-name">FRIDAY: Liquidity Intelligence Platform</div>
+          <p class="era-proj-desc">Predicts African payment corridor failures. 3-model ensemble with SHAP explainability. FastAPI backend, React frontend, 39-test pytest suite.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">XGBoost</span><span class="chip">SHAP</span><span class="chip">FastAPI</span><span class="chip">React</span></div>
+          <a href="https://friday-beige-beta.vercel.app" target="_blank" rel="noopener" class="era-proj-link">Live demo →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <span class="tag tag-teal" style="margin-bottom:0.75rem">Deployed</span>
+          <div class="era-proj-name">Solana AI Agent Wallet</div>
+          <p class="era-proj-desc">Autonomous DeFi agent making on-chain BUY/SELL/HOLD decisions every 20 seconds. Published npm SDK. Compatible with LangChain, AutoGen, ElizaOS.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">Solana</span><span class="chip">TypeScript</span><span class="chip">LangChain</span></div>
+          <a href="https://solana-ai-agent-wallet.vercel.app/" target="_blank" rel="noopener" class="era-proj-link">Live demo →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <span class="tag tag-muted" style="margin-bottom:0.75rem">Deployed</span>
+          <div class="era-proj-name">ERNIE: Retention Intelligence Engine</div>
+          <p class="era-proj-desc">ML-powered churn prediction, engagement scoring, and cohort analytics for blockchain product user behaviour. Blockradar case study.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">scikit-learn</span><span class="chip">SQL</span><span class="chip">Streamlit</span></div>
+          <a href="https://github.com/04-John/ERNIE" target="_blank" rel="noopener" class="era-proj-link">GitHub →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <span class="tag tag-muted" style="margin-bottom:0.75rem">In development</span>
+          <div class="era-proj-name">Mobile Ad Fraud Detection</div>
+          <p class="era-proj-desc">Anomaly detection for mobile ad click fraud using HDBSCAN and DBSCAN clustering on 184 million click records. SHAP explainability, FastAPI scoring endpoint.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">HDBSCAN</span><span class="chip">SHAP</span><span class="chip">FastAPI</span></div>
+          <a href="https://github.com/04-John/mobile-adfraud-clustering" target="_blank" rel="noopener" class="era-proj-link">GitHub →</a>
+        </div>
+
+        <div class="era-proj reveal">
+          <span class="tag tag-amber" style="margin-bottom:0.75rem">In development</span>
+          <div class="era-proj-name">Crime Analytics Platform</div>
+          <p class="era-proj-desc">Intelligence-grade crime analytics for law enforcement. Predictive modelling applied to public safety data. Informed by Criminology B.Sc. from FUOYE. Phase 1 started this — Phase 3 will finish it.</p>
+          <div class="stack" style="margin-bottom:0.75rem"><span class="chip">Python</span><span class="chip">ML</span><span class="chip">Geospatial</span><span class="chip">FastAPI</span></div>
+          <span class="era-proj-link" style="color:var(--muted); cursor:default">Coming soon</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="section section-alt" style="text-align:center">
+  <div class="container">
+    <div class="eyebrow reveal" style="justify-content:center">What 5 years builds</div>
+    <h2 class="reveal" style="max-width:520px; margin:0 auto 1rem">The analyst background is a technical advantage.</h2>
+    <p class="reveal" style="max-width:480px; margin:0 auto 2.5rem">I know how to read data before I model it. I know how to explain results to people who do not care about MAPE. And I know when a model is wrong before the metrics say so.</p>
+    <div class="reveal" style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap">
+      <a href="work.html" class="btn btn-primary">See the full work →</a>
+      <a href="contact.html" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 John Fashola · ML Engineer</span>
+    <div class="footer-links">
+      <a href="https://github.com/04-John" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/john-fashola-67a149228/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://x.com/John_TheAnalyst" target="_blank" rel="noopener">X</a>
+    </div>
+    <div class="footer-status"><div class="status-dot" aria-hidden="true"></div>Available for remote contracts</div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

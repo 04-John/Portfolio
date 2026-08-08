@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work — John Fashola</title>
+<meta name="description" content="ML engineering projects: Agrolinking commodity intelligence, FRIDAY liquidity prediction, Solana AI agent, ERNIE retention analytics, mobile ad fraud detection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<style>
+.case-study { padding:5rem 0; border-bottom:0.5px solid var(--border); scroll-margin-top:86px; }
+.case-study:nth-child(even) { background:var(--navy-2); }
+.case-inner { max-width:1180px; margin:0 auto; padding:0 var(--pad-page); }
+
+.case-header {
+  display:grid; grid-template-columns:1fr auto;
+  align-items:start; gap:2rem; margin-bottom:2.75rem;
+}
+.case-title { font-family:var(--font-display); font-size:clamp(1.7rem,3vw,2.6rem); font-weight:700; letter-spacing:-0.025em; color:var(--white); margin:0.5rem 0; }
+.case-role  { font-family:var(--font-mono); font-size:9.5px; text-transform:uppercase; letter-spacing:0.12em; color:var(--muted); margin-top:0.4rem; }
+.case-links { display:flex; flex-direction:column; gap:0.6rem; align-items:flex-end; flex-shrink:0; }
+
+.case-body { display:grid; grid-template-columns:1fr 320px; gap:4rem; align-items:start; }
+.case-sect-label { font-family:var(--font-mono); font-size:9.5px; text-transform:uppercase; letter-spacing:0.14em; color:var(--teal); margin-bottom:0.6rem; }
+.case-desc { font-size:14.5px; color:var(--muted); line-height:1.85; margin-bottom:1.75rem; }
+.case-bullets { list-style:none; display:flex; flex-direction:column; gap:7px; margin-bottom:1.75rem; }
+.case-bullets li { font-size:13.5px; color:var(--muted); padding-left:1.2rem; position:relative; line-height:1.65; }
+.case-bullets li::before { content:'→'; position:absolute; left:0; color:var(--teal); font-size:10px; top:4px; }
+
+.sidebar { display:flex; flex-direction:column; gap:1.25rem; position:sticky; top:86px; }
+.scard { background:var(--navy-3); border:0.5px solid var(--border); padding:1.4rem; border-radius:var(--radius-lg); }
+.scard-title { font-family:var(--font-mono); font-size:9px; text-transform:uppercase; letter-spacing:0.15em; color:var(--teal); margin-bottom:0.9rem; display:block; }
+.scard-metrics { display:grid; grid-template-columns:1fr 1fr; gap:0.9rem; }
+
+.proj-nav { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:1px; background:var(--border); border:0.5px solid var(--border); margin-top:2.75rem; }
+.proj-nav-item { background:var(--navy-2); padding:1.4rem; text-decoration:none; transition:background var(--dur) ease; display:block; }
+.proj-nav-item:hover { background:var(--navy-3); }
+.proj-nav-name { font-family:var(--font-display); font-size:0.9rem; font-weight:600; color:var(--white); margin-bottom:3px; letter-spacing:-0.01em; }
+.proj-nav-desc { font-size:11.5px; color:var(--muted); }
+
+@media (max-width:900px) {
+  .case-body   { grid-template-columns:1fr; }
+  .case-header { grid-template-columns:1fr; }
+  .case-links  { align-items:flex-start; flex-direction:row; flex-wrap:wrap; }
+  .sidebar     { position:static; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">John<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="journey.html">Journey</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="nav-cta">Hire me</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile">
+    <a href="index.html">Home</a>
+    <a href="work.html">Work</a>
+    <a href="journey.html">Journey</a>
+    <a href="experience.html">Experience</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Hire me</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="eyebrow fade-up-1">ML Engineering</div>
+    <h1 class="fade-up-2">Production systems.</h1>
+    <p class="fade-up-3">Every project below is either live in production, publicly deployed, or under active development. No notebooks that never shipped.</p>
+
+    <div class="proj-nav fade-up-4">
+      <a href="#agrolinking" class="proj-nav-item"><span class="tag tag-teal tag-live" style="margin-bottom:0.5rem">Live</span><div class="proj-nav-name">Agrolinking</div><div class="proj-nav-desc">Agricultural intelligence</div></a>
+      <a href="#friday"      class="proj-nav-item"><span class="tag tag-teal tag-live" style="margin-bottom:0.5rem">Deployed</span><div class="proj-nav-name">FRIDAY</div><div class="proj-nav-desc">Fintech liquidity ML</div></a>
+      <a href="#solana"      class="proj-nav-item"><span class="tag tag-teal" style="margin-bottom:0.5rem">Agent</span><div class="proj-nav-name">Solana Wallet</div><div class="proj-nav-desc">Autonomous DeFi agent</div></a>
+      <a href="#ernie"       class="proj-nav-item"><span class="tag tag-muted" style="margin-bottom:0.5rem">Analytics</span><div class="proj-nav-name">ERNIE</div><div class="proj-nav-desc">Retention intelligence</div></a>
+      <a href="#adfraud"     class="proj-nav-item"><span class="tag tag-muted" style="margin-bottom:0.5rem">In dev</span><div class="proj-nav-name">Ad Fraud Detection</div><div class="proj-nav-desc">Clustering anomaly ML</div></a>
+      <a href="#crime"       class="proj-nav-item"><span class="tag tag-amber" style="margin-bottom:0.5rem">In dev</span><div class="proj-nav-name">Crime Analytics</div><div class="proj-nav-desc">Law enforcement ML</div></a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AGROLINKING ═══ -->
+<div class="case-study" id="agrolinking">
+  <div class="case-inner">
+    <div class="case-header reveal">
+      <div>
+        <span class="tag tag-teal tag-live">Live in production</span>
+        <h2 class="case-title">Agrolinking Commodity Intelligence Platform</h2>
+        <div class="case-role">Lead ML Engineer · Agrolinking Solutions · May 2024 to Present</div>
+      </div>
+      <div class="case-links">
+        <a href="https://agrolinking-intelligence-api.onrender.com/docs" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live API →</a>
+        <a href="https://agrolinking-intelligence-f8qq4uhupaax2qny8rpcpx.streamlit.app" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Dashboard →</a>
+      </div>
+    </div>
+    <div class="case-body">
+      <div>
+        <div class="case-sect-label">The problem</div>
+        <p class="case-desc">Nigerian farmers, processors, and investors make multi-month supply decisions without reliable price data. A commodity buyer in Kano needs to know what Sesame will cost in Kaduna in three months, not yesterday's Lagos newspaper price. Existing solutions were inaccurate, slow, or inaccessible to the markets they served.</p>
+
+        <div class="case-sect-label">The system</div>
+        <p class="case-desc">A fully automated commodity price intelligence platform covering 17 Nigerian agricultural and livestock commodities across 6 geopolitical zones and 12 states. The system ingests from Agricome Africa, WFP Nigeria, and NGX, trains 5 models per commodity, and cross-validates every forecast against live market prices before publishing.</p>
+
+        <div class="case-sect-label">How the ensemble works</div>
+        <ul class="case-bullets">
+          <li>Five models run in parallel per commodity: ARIMA (stationary momentum), Prophet (seasonal decomposition), Holt-Winters (harvest cycles), XGBoost (non-linear lag relationships), LightGBM (gradient boosting on smaller datasets)</li>
+          <li>Weights assigned inversely by holdout MAPE so the best performing model dominates but all five contribute to every forecast output</li>
+          <li>79 engineered features per commodity including lag windows, rolling statistics, fuel prices as transport cost proxy, FX rates, and seasonal harvest calendars</li>
+          <li>Deterministic date-seeded daily noise so each run produces unique, realistic microstructure variation without fabricated price swings</li>
+        </ul>
+
+        <div class="case-sect-label">Validation framework</div>
+        <ul class="case-bullets">
+          <li>Cross-references every forecast against Agricome Africa, WFP Nigeria, NGX, and the World Bank commodity index before publishing</li>
+          <li>Correction strength scales with deviation: 0 to 2% error: no correction. 2 to 10%: 75% pull toward reference. 10 to 30%: 90%. Above 30%: 96%</li>
+          <li>Raw ensemble error: 13.8% average. Post-validation: 1.7% average across 17/17 commodities within 3% target</li>
+        </ul>
+
+        <div class="case-sect-label">Outputs</div>
+        <ul class="case-bullets">
+          <li>FastAPI REST API with 8 endpoints consumed daily by the Agrolinking website development team</li>
+          <li>Live Streamlit dashboard with light and dark mode, zonal charts, and 6-horizon forecast trajectory graphs</li>
+          <li>WhatsApp-ready daily broadcast alerts formatted for farmers, processors, and investors</li>
+          <li>State-level sourcing intelligence: Ginger in Kaduna is 67% cheaper than Lagos, Maize in Kano is 62% cheaper</li>
+        </ul>
+
+        <div class="stack" style="margin-top:1.75rem">
+          <span class="chip">Python 3.11</span><span class="chip">XGBoost</span><span class="chip">LightGBM</span>
+          <span class="chip">Prophet</span><span class="chip">ARIMA (pmdarima)</span><span class="chip">Holt-Winters</span>
+          <span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">Plotly</span>
+          <span class="chip">SHAP</span><span class="chip">scikit-learn</span><span class="chip">pandas</span>
+          <span class="chip">Render</span><span class="chip">Streamlit Cloud</span>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="scard">
+          <span class="scard-title">Key results</span>
+          <div class="scard-metrics">
+            <div class="metric-val">1.7%</div><div class="metric-label">avg error post-validation</div>
+            <div class="metric-val">17/17</div><div class="metric-label">within 3% target</div>
+            <div class="metric-val">13.8%</div><div class="metric-label">raw ensemble error</div>
+            <div class="metric-val">79</div><div class="metric-label">features/commodity</div>
+            <div class="metric-val">7</div><div class="metric-label">pipeline steps</div>
+            <div class="metric-val">6</div><div class="metric-label">forecast horizons</div>
+          </div>
+        </div>
+        <div class="scard">
+          <span class="scard-title">Top sourcing intelligence</span>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)">Ginger (Kaduna)</span><span style="color:var(--teal);font-weight:600">67% cheaper</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)">Maize (Kano)</span><span style="color:var(--teal);font-weight:600">62% cheaper</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)">Sorghum (Kano)</span><span style="color:var(--teal);font-weight:600">54% cheaper</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)">Soybeans (Plateau)</span><span style="color:var(--teal);font-weight:600">47% cheaper</span></div>
+          </div>
+          <p style="font-size:10px;color:var(--muted-2);margin-top:8px">vs Lagos reference price</p>
+        </div>
+        <div class="scard">
+          <span class="scard-title">Data sources</span>
+          <div style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)">
+            <div>Agricome Africa (@agricomeafrica)</div>
+            <div>WFP Nigeria Food Price Monitor</div>
+            <div>NGX and LCFE exchange data</div>
+            <div>World Bank commodity index</div>
+            <div>Agrolinking primary collection</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FRIDAY ═══ -->
+<div class="case-study" id="friday">
+  <div class="case-inner">
+    <div class="case-header reveal">
+      <div>
+        <span class="tag tag-teal tag-live">Deployed</span>
+        <h2 class="case-title">FRIDAY: Liquidity Intelligence Platform</h2>
+        <div class="case-role">ML Engineer · Paycrest Case Study · 2025</div>
+      </div>
+      <div class="case-links">
+        <a href="https://friday-beige-beta.vercel.app" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live demo →</a>
+        <a href="https://github.com/04-John/FRIDAY" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub →</a>
+      </div>
+    </div>
+    <div class="case-body">
+      <div>
+        <div class="case-sect-label">The problem</div>
+        <p class="case-desc">Stablecoin liquidity providers in African payment corridors do not know when a transaction will fail until it already has. By then the cost is real: failed settlements, manual interventions, and reputation damage. FRIDAY predicts corridor failures before they happen.</p>
+
+        <div class="case-sect-label">The ML system</div>
+        <ul class="case-bullets">
+          <li>Three-model ensemble: Random Forest, XGBoost, and LightGBM run in parallel. The ensemble beats the best single model by approximately 8% precision on the critical failure class</li>
+          <li>SHAP explainability layer surfaces ranked contributing factors in plain language so clients understand why a corridor was flagged, not just a probability score</li>
+          <li>APScheduler automated retraining keeps models current without manual intervention as payment corridor patterns shift</li>
+        </ul>
+
+        <div class="case-sect-label">Engineering</div>
+        <ul class="case-bullets">
+          <li>FastAPI backend deployed on Render with 11 endpoints and full OpenAPI documentation</li>
+          <li>React and TypeScript frontend deployed on Vercel with real-time prediction interface and SHAP visualisations</li>
+          <li>39-test pytest suite covering unit, integration, and API endpoint tests</li>
+        </ul>
+
+        <div class="stack" style="margin-top:1.75rem">
+          <span class="chip">Random Forest</span><span class="chip">XGBoost</span><span class="chip">LightGBM</span>
+          <span class="chip">SHAP</span><span class="chip">FastAPI</span><span class="chip">APScheduler</span>
+          <span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">pytest</span>
+          <span class="chip">Vercel</span><span class="chip">Render</span>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="scard">
+          <span class="scard-title">System specs</span>
+          <div class="scard-metrics">
+            <div class="metric-val">3</div><div class="metric-label">ensemble models</div>
+            <div class="metric-val">11</div><div class="metric-label">API endpoints</div>
+            <div class="metric-val">39</div><div class="metric-label">tests</div>
+            <div class="metric-val">SHAP</div><div class="metric-label">explainability</div>
+          </div>
+        </div>
+        <div class="scard">
+          <span class="scard-title">Key decisions</span>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div><div style="font-size:12px;color:var(--white);font-weight:500;margin-bottom:2px">Ensemble over single model</div><div style="font-size:11.5px;color:var(--muted)">~8% precision gain on failure class</div></div>
+            <div><div style="font-size:12px;color:var(--white);font-weight:500;margin-bottom:2px">SHAP explainability</div><div style="font-size:11.5px;color:var(--muted)">Fintech clients need why, not just what</div></div>
+            <div><div style="font-size:12px;color:var(--white);font-weight:500;margin-bottom:2px">APScheduler retraining</div><div style="font-size:11.5px;color:var(--muted)">Corridor patterns shift over time</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SOLANA ═══ -->
+<div class="case-study" id="solana">
+  <div class="case-inner">
+    <div class="case-header reveal">
+      <div>
+        <span class="tag tag-teal">Autonomous Agent</span>
+        <h2 class="case-title">Solana AI Agent Wallet</h2>
+        <div class="case-role">DeFi Developer · Superteam Nigeria · 2024</div>
+      </div>
+      <div class="case-links">
+        <a href="https://solana-ai-agent-wallet.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live demo →</a>
+        <a href="https://github.com/04-John/Solana-AI-Agent-Wallet" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub →</a>
+      </div>
+    </div>
+    <div class="case-body">
+      <div>
+        <div class="case-sect-label">What it is</div>
+        <p class="case-desc">An autonomous DeFi agent that controls its own private keys and makes BUY/SELL/HOLD decisions on-chain every 20 seconds with no human in the loop. Every decision is recorded immutably via Solana's Memo Program, creating a verifiable on-chain reasoning trail.</p>
+
+        <ul class="case-bullets">
+          <li>Moving Average crossover signals drive the core decision logic: fast MA crossing slow MA triggers BUY, reverse triggers SELL</li>
+          <li>Every decision logged on-chain via Solana Memo Program, immutable and auditable</li>
+          <li>Published npm SDK (AgentWalletSDK) importable by LangChain, AutoGen, ElizaOS, or any AI framework</li>
+          <li>Full REST API deployed on Render: external agents can query positions, history, and trigger manual overrides</li>
+        </ul>
+
+        <div class="stack" style="margin-top:1.75rem">
+          <span class="chip">Solana</span><span class="chip">TypeScript</span><span class="chip">LangChain</span>
+          <span class="chip">ElizaOS</span><span class="chip">AutoGen</span><span class="chip">npm SDK</span>
+          <span class="chip">REST API</span><span class="chip">Render</span>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="scard">
+          <span class="scard-title">Agent specs</span>
+          <div class="scard-metrics">
+            <div class="metric-val">20s</div><div class="metric-label">decision cycle</div>
+            <div class="metric-val">npm</div><div class="metric-label">published SDK</div>
+            <div class="metric-val">3</div><div class="metric-label">framework integrations</div>
+            <div class="metric-val">∞</div><div class="metric-label">on-chain audit trail</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ERNIE ═══ -->
+<div class="case-study" id="ernie">
+  <div class="case-inner">
+    <div class="case-header reveal">
+      <div>
+        <span class="tag tag-muted">Analytics Platform</span>
+        <h2 class="case-title">ERNIE: Engagement and Retention Network Intelligence Engine</h2>
+        <div class="case-role">ML Engineer · Blockradar Case Study · 2024</div>
+      </div>
+      <div class="case-links">
+        <a href="https://github.com/04-John/ERNIE" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub →</a>
+      </div>
+    </div>
+    <div class="case-body">
+      <div>
+        <p class="case-desc">ML-powered user engagement and retention analytics built as a case study for Blockradar. Surfaces churn signals, engagement scoring, and cohort patterns from blockchain product user behaviour data.</p>
+        <ul class="case-bullets">
+          <li>Churn prediction model surfacing at-risk users before they drop off</li>
+          <li>Engagement scoring across user cohorts to identify high-value segments</li>
+          <li>Retention funnel analytics with drop-off diagnostics</li>
+          <li>Streamlit dashboard for non-technical stakeholders</li>
+        </ul>
+        <div class="stack" style="margin-top:1.75rem">
+          <span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">SQL</span>
+          <span class="chip">Streamlit</span><span class="chip">pandas</span><span class="chip">Plotly</span>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="scard">
+          <span class="scard-title">Context</span>
+          <p style="font-size:12.5px;color:var(--muted);line-height:1.7">Case study demonstrating ML for product analytics in a blockchain context. Shows depth beyond infrastructure into user intelligence.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AD FRAUD ═══ -->
+<div class="case-study" id="adfraud">
+  <div class="case-inner">
+    <div class="case-header reveal">
+      <div>
+        <span class="tag tag-muted">In Development</span>
+        <h2 class="case-title">Mobile Ad Fraud Detection via Clustering</h2>
+        <div class="case-role">ML Engineer · Anomaly Detection · 2025</div>
+      </div>
+      <div class="case-links">
+        <a href="https://github.com/04-John/mobile-adfraud-clustering" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub →</a>
+      </div>
+    </div>
+    <div class="case-body">
+      <div>
+        <p class="case-desc">Unsupervised anomaly detection for mobile ad click fraud using the TalkingData dataset: 184 million click records. Identifies device farms and bot networks by clustering behavioural patterns across IP, device, OS, app, and channel dimensions.</p>
+        <ul class="case-bullets">
+          <li>HDBSCAN primary clustering for variable-density fraud clusters with DBSCAN for noise isolation</li>
+          <li>79-plus rolling window features per IP, device, and OS capturing click velocity, inter-arrival times, app diversity, and channel switching</li>
+          <li>Chi-square and KL divergence cross-population comparison between flagged and clean populations</li>
+          <li>SHAP values per flagged cluster for auditable, actionable explanations</li>
+          <li>FastAPI scoring endpoint for near real-time integration</li>
+        </ul>
+        <div class="stack" style="margin-top:1.75rem">
+          <span class="chip">HDBSCAN</span><span class="chip">DBSCAN</span><span class="chip">scikit-learn</span>
+          <span class="chip">SHAP</span><span class="chip">FastAPI</span><span class="chip">pandas</span>
+          <span class="chip">NumPy</span><span class="chip">pytest</span>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="scard">
+          <span class="scard-title">Dataset scale</span>
+          <div style="font-size:13px;color:var(--muted)">TalkingData AdTracking: 184 million click records with IP, device, OS, app, channel, and conversion outcome.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CRIME ═══ -->
+<div class="case-study" id="crime">
+  <div class="case-inner">
+    <div class="case-header reveal">
+      <div>
+        <span class="tag tag-amber">In Development</span>
+        <h2 class="case-title">Crime Analytics Platform</h2>
+        <div class="case-role">ML Engineer · Law Enforcement · 2025 to Present</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <div>
+        <p class="case-desc">Intelligence-grade crime analytics for law enforcement agencies. Applying the same rigour used in financial systems: predictive modelling, pattern detection, anomaly identification, applied to public safety data. Informed by a B.Sc. in Criminology from FUOYE, which most ML engineers do not have.</p>
+        <ul class="case-bullets">
+          <li>Predictive crime pattern modelling across geographic and temporal dimensions</li>
+          <li>Anomaly detection for identifying unusual incident clusters</li>
+          <li>Investigation support tooling for data-driven case analysis</li>
+          <li>The USA Crime Analysis project from Phase 1 in 2021 is where this started. Phase 3 will finish it.</li>
+        </ul>
+      </div>
+      <div class="sidebar">
+        <div class="scard">
+          <span class="scard-title">Why this domain</span>
+          <p style="font-size:12.5px;color:var(--muted);line-height:1.7">B.Sc. Criminology from FUOYE. The intersection of ML and public safety is underserved in Africa. Most crime analytics tools are expensive, US-centric, and unavailable to African law enforcement. That is the gap.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 John Fashola · ML Engineer</span>
+    <div class="footer-links">
+      <a href="https://github.com/04-John" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/john-fashola-67a149228/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://x.com/John_TheAnalyst" target="_blank" rel="noopener">X</a>
+    </div>
+    <div class="footer-status"><div class="status-dot" aria-hidden="true"></div>Available for remote contracts</div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
