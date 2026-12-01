@@ -47,13 +47,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const bar = document.getElementById('acc-bar');
   const num = document.getElementById('acc-number');
   const errNum = document.getElementById('error-counter');
+  // Hero stat is above the fold, so it runs on load rather than on scroll
+  if (errNum) setTimeout(() => animateVal(errNum, 90.1, '%', 1, 2000), 700);
   if (bar) {
     const obs = new IntersectionObserver(entries => {
       if (entries[0].isIntersecting) {
         setTimeout(() => {
-          bar.style.width = '98.3%';
-          if (num) animateVal(num, 98.3, '%', 1, 1800);
-          if (errNum) animateVal(errNum, 1.7, '%', 1, 2000);
+          bar.style.width = '94.6%';
+          if (num) animateVal(num, 94.6, '%', 1, 1800);
         }, 400);
         obs.unobserve(bar.parentElement);
       }

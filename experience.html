@@ -100,17 +100,19 @@
           <div class="tl-title">Lead Data Analyst and ML Engineer</div>
           <div class="tl-company">Agrolinking Solutions · Nigeria (Remote)</div>
           <ul class="tl-bullets">
-            <li>Designed, built, and own the Commodity Intelligence Platform: 5-model ensemble forecasting 17 Nigerian agricultural and livestock commodities across 6 geopolitical zones at 6 horizons in live daily production</li>
-            <li>Achieved 1.7% average forecast error post-validation (reduced from 13.8% raw ensemble error) through a scaling correction framework that cross-validates against Agricome Africa, WFP Nigeria, and NGX</li>
-            <li>Engineered a fully automated 7-step pipeline: ingestion, cleaning, feature engineering (79 features/commodity), training, forecasting, validation, and zonal intelligence</li>
-            <li>Built FastAPI REST API (8 endpoints) consumed by the Agrolinking website dev team, live Streamlit dashboard with light and dark mode, and WhatsApp broadcast alerts for market participants</li>
-            <li>Delivered state-level sourcing intelligence: Ginger in Kaduna 67% cheaper than Lagos, Maize in Kano 62% cheaper</li>
-            <li>Built Power BI and Tableau dashboards integrating ML forecast outputs, contributing to a 20% sales increase within one quarter</li>
+            <li>Designed, built, and own AgPIS, the Agrolinking Price Intelligence System: daily prices and forecasts from next day to six months for 18 Nigerian agricultural commodities across 12 states in 6 geopolitical zones</li>
+            <li>Backtested the original ML ensemble against eight simple, explainable methods over 104 weeks, found the simple methods won, and switched each commodity to a champion method chosen by rolling backtest</li>
+            <li>Rebuilt accuracy measurement against real prices with publication delays modelled and a "price stays the same" baseline. Live forecasts in November 2026 scored 94.6% at one week and 90.1% at one month</li>
+            <li>Calibrated forecast ranges from holding 39% of the time at one week to about 80%</li>
+            <li>Built the FastAPI service (44 routes) behind the Agrolinking web app and AgLens, backed by PostgreSQL with TimescaleDB, with verified sign-in on saved alerts, rate limits, and least-privilege database access</li>
+            <li>Automated the full daily run with a quality gate, last-good-day fallback, uptime checks, and a monthly accuracy report</li>
+            <li>Built the farm-price feed AgLens uses to put a naira value on each farm's harvest</li>
+            <li>Built Power BI and Tableau dashboards integrating forecast outputs, contributing to a 20% sales increase within one quarter</li>
           </ul>
           <div class="stack">
-            <span class="chip">Python</span><span class="chip">XGBoost</span><span class="chip">LightGBM</span>
-            <span class="chip">Prophet</span><span class="chip">ARIMA</span><span class="chip">FastAPI</span>
-            <span class="chip">Streamlit</span><span class="chip">Power BI</span><span class="chip">Tableau</span>
+            <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span>
+            <span class="chip">TimescaleDB</span><span class="chip">XGBoost</span><span class="chip">Prophet</span>
+            <span class="chip">GitHub Actions</span><span class="chip">Power BI</span><span class="chip">Tableau</span>
           </div>
         </div>
       </div>
