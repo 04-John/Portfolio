@@ -88,11 +88,12 @@
   <div class="container">
     <div class="eyebrow fade-up-1">ML and product engineering</div>
     <h1 class="fade-up-2">Shipped systems.</h1>
-    <p class="fade-up-3">A production price intelligence system, a churn-risk product, and three hackathon builds in one month. Each one is live, publicly deployed, or says plainly what is not finished.</p>
+    <p class="fade-up-3">A production price intelligence system, a satellite farm intelligence engine, a churn-risk product, and three hackathon builds in one month. Each one is live, publicly deployed, or says plainly what is not finished.</p>
 
     <div class="proj-nav fade-up-4">
       <a href="#agpis"    class="proj-nav-item"><span class="tag tag-teal tag-live" style="margin-bottom:0.5rem">Live</span><div class="proj-nav-name">AgPIS</div><div class="proj-nav-desc">Commodity price intelligence</div></a>
-      <a href="#aglens"   class="proj-nav-item"><span class="tag tag-teal" style="margin-bottom:0.5rem">Agrolinking</span><div class="proj-nav-name">AgLens</div><div class="proj-nav-desc">Farm harvest valuation</div></a>
+      <a href="#aglens"   class="proj-nav-item"><span class="tag tag-teal tag-live" style="margin-bottom:0.5rem">Live</span><div class="proj-nav-name">AgLens</div><div class="proj-nav-desc">Satellite farm intelligence</div></a>
+      <a href="#knowledge-base" class="proj-nav-item"><span class="tag tag-teal" style="margin-bottom:0.5rem">Agrolinking</span><div class="proj-nav-name">Knowledge Base</div><div class="proj-nav-desc">Crop rules service</div></a>
       <a href="#ernie"    class="proj-nav-item"><span class="tag tag-teal" style="margin-bottom:0.5rem">Product</span><div class="proj-nav-name">ERNIE</div><div class="proj-nav-desc">Churn-risk intelligence</div></a>
       <a href="#tickmark" class="proj-nav-item"><span class="tag tag-teal tag-live" style="margin-bottom:0.5rem">Live</span><div class="proj-nav-name">Tickmark</div><div class="proj-nav-desc">Books for NEAR DAOs</div></a>
       <a href="#doorman"  class="proj-nav-item"><span class="tag tag-teal tag-live" style="margin-bottom:0.5rem">Live demo</span><div class="proj-nav-name">Doorman</div><div class="proj-nav-desc">Know Your Agent for PayPal</div></a>
@@ -178,29 +179,113 @@
   <div class="case-inner">
     <div class="case-header reveal">
       <div>
-        <span class="tag tag-teal">Agrolinking</span>
-        <h2 class="case-title">AgLens</h2>
+        <span class="tag tag-teal tag-live">Live in production</span>
+        <h2 class="case-title">AgLens: the farm intelligence engine behind AgTrail</h2>
+        <div class="case-role">Lead Data Analyst and ML Engineer · Agrolinking Solutions · August 2026 to Present</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <div>
+        <div class="case-sect-label">The problem</div>
+        <p class="case-desc">AgTrail is Agrolinking's farm-management product. It knows who the farmers are and what they log, but not whether a crop is healthy, whether the right job was done at the right time, or what the harvest is likely to be worth. Finding out meant sending an agent to the farm. Most of these farms are small: the median mapped farm is a third of a hectare.</p>
+
+        <div class="case-sect-label">What I built</div>
+        <p class="case-desc">AgLens, formerly AgTrail AI, is the backend engine that answers those questions. AgTrail sends it signed events for new farms, crop cycles, logged operations, and monitoring photos, and calls it back to show the results. It went from an empty repository to a live service on the company's own server in 11 weeks.</p>
+        <ul class="case-bullets">
+          <li><strong>Crop health from free satellites.</strong> Sentinel-2 optical readings for every mapped farm, with cloud removed pixel by pixel. A fully cloudy pass gives no number instead of a wrong one</li>
+          <li><strong>Radar for the rainy season.</strong> Sentinel-1 radar is not blocked by cloud or night, so readings continue through the rains, when roughly half of optical passes are lost</li>
+          <li><strong>Rule checks on farm operations.</strong> A deterministic engine judges each logged operation against the crop's rules: right step, right order, right timing, evidence present. An operation is only judged when it can be identified for certain</li>
+          <li><strong>Harvest estimates.</strong> How much, when, and what it is worth in naira, given as a range and always labelled an estimate. Anything that cannot be worked out is left out with a stated reason</li>
+          <li><strong>Photo classification.</strong> An EfficientNet-B0 model names the farming stage in each monitoring photo, run on a Postgres-backed job queue with retries</li>
+          <li><strong>A farm timelapse.</strong> One cloud-masked picture per clear satellite pass, with the coordinates a map needs to place it over the farm</li>
+          <li><strong>A paid check for any plot.</strong> Send a boundary and get the satellite analysis for land that was never registered, behind its own narrowly scoped API key</li>
+        </ul>
+
+        <div class="case-sect-label">Engineering</div>
+        <ul class="case-bullets">
+          <li>Signed, idempotent webhooks. API keys carry scopes, expiry dates, and per-scope rate limits</li>
+          <li>The crop rules and price services are called over versioned contracts with timeouts, retries, caching, and a circuit breaker. If one is down, the engine keeps its last verdicts</li>
+          <li>A security audit in September closed an authentication gap, a server-side request forgery exposure, and two race conditions</li>
+          <li>Every training image is traced to its source and licence, and training can refuse images nobody can account for</li>
+          <li>Tests, a dependency audit, and a secret scan run on every push. Migrations apply on deploy, and a failed one keeps the previous version running</li>
+        </ul>
+
+        <div class="case-sect-label">What is not proven yet</div>
+        <p class="case-desc">The plumbing is built and running, but some outcomes are not measured. Only three real monitoring photos had reached the photo model by late October, so its accuracy on real farm photos is unknown. Satellite coverage is limited to farms with a mapped boundary. The goal of cutting agent visits is still a planning number, not a result.</p>
+
+        <div class="stack" style="margin-top:1.75rem">
+          <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span>
+          <span class="chip">PostGIS</span><span class="chip">Sentinel-1</span><span class="chip">Sentinel-2</span>
+          <span class="chip">PyTorch</span><span class="chip">EfficientNet</span><span class="chip">Mapbox</span>
+          <span class="chip">S3 storage</span><span class="chip">Docker</span><span class="chip">pytest</span>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="scard">
+          <span class="scard-title">Build</span>
+          <div class="scard-metrics">
+            <div class="metric-val">11</div><div class="metric-label">weeks to live</div>
+            <div class="metric-val">371</div><div class="metric-label">tests</div>
+            <div class="metric-val">18</div><div class="metric-label">API routes</div>
+            <div class="metric-val">10</div><div class="metric-label">scheduled jobs</div>
+          </div>
+        </div>
+        <div class="scard">
+          <span class="scard-title">What it covers</span>
+          <div class="scard-metrics">
+            <div class="metric-val">2</div><div class="metric-label">satellites · optical and radar</div>
+            <div class="metric-val">~5d</div><div class="metric-label">between satellite readings</div>
+            <div class="metric-val">24</div><div class="metric-label">crop rule files checked against</div>
+            <div class="metric-val">10</div><div class="metric-label">crops with harvest estimates</div>
+          </div>
+        </div>
+        <div class="scard">
+          <span class="scard-title">Key decisions</span>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div><div style="font-size:12px;color:var(--white);font-weight:500;margin-bottom:2px">AI in one place only</div><div style="font-size:11.5px;color:var(--muted)">The photo model. Everything else is measurement and explicit rules</div></div>
+            <div><div style="font-size:12px;color:var(--white);font-weight:500;margin-bottom:2px">Leave it out, never fake it</div><div style="font-size:11.5px;color:var(--muted)">A missing value comes back with a reason code</div></div>
+            <div><div style="font-size:12px;color:var(--white);font-weight:500;margin-bottom:2px">Engine, not a product</div><div style="font-size:11.5px;color:var(--muted)">Dropped its own app and dashboard to plug into AgTrail</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ KNOWLEDGE BASE ═══ -->
+<div class="case-study" id="knowledge-base">
+  <div class="case-inner">
+    <div class="case-header reveal">
+      <div>
+        <span class="tag tag-teal tag-live">Live in production</span>
+        <h2 class="case-title">Agrolinking Knowledge Base</h2>
         <div class="case-role">Agrolinking Solutions · 2026</div>
       </div>
     </div>
     <div class="case-body">
       <div>
-        <p class="case-desc">AgLens, formerly AgTrail AI, puts a naira value on each farm's harvest. It draws its prices from AgPIS.</p>
+        <p class="case-desc">The crop rules service that AgLens and AgTrail both read. For each crop it holds which jobs are needed, in what order and with what timing, what yield is normal, and which soils the crop does badly on. AgLens uses it to judge farm operations and to build harvest estimates.</p>
         <ul class="case-bullets">
-          <li>Built a farm-price feed for seven crops AgPIS does not forecast: cassava, yam, groundnut, tomato, sweet potato, onion, and pepper</li>
-          <li>Prices are quoted per kilogram from ColdHubs, Business A.M., and WFP market monitoring, and expire when they go stale so a valuation never rests on an old price</li>
-          <li>The feed states its limits: these are market prices, not farm-gate prices, and a crop with no trustworthy source is left unpriced rather than guessed</li>
+          <li>Grew to 24 crop rule files, built from the company's agronomy ruleset, IITA guidance, and FAO national yields for Nigeria</li>
+          <li>Mapped 54 farm operations into 11 job groups and five phases, from pre-planting to post-harvest</li>
+          <li>Researched harvest ranges for 10 crops, each recorded with its source and the date it was researched</li>
+          <li>Reconciled yield limits against the ruleset and replaced rice, cassava, and cocoa figures that were too high</li>
+          <li>Rewrote 23 developer-style rule messages into plain sentences a farmer or agent can act on</li>
+          <li>Versioned endpoints with caching. Found and fixed a hosting proxy fault that had silently stopped caching from working</li>
+          <li>Soil rules are included only where a source backs them. Unverified regional data is marked as unverified</li>
         </ul>
         <div class="stack" style="margin-top:1.75rem">
-          <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span>
+          <span class="chip">Python</span><span class="chip">REST API</span><span class="chip">JSON Schema</span><span class="chip">ETag caching</span>
         </div>
       </div>
       <div class="sidebar">
         <div class="scard">
-          <span class="scard-title">Price feed</span>
+          <span class="scard-title">Coverage</span>
           <div class="scard-metrics">
-            <div class="metric-val">7</div><div class="metric-label">farm crops</div>
-            <div class="metric-val">45d</div><div class="metric-label">price expiry</div>
+            <div class="metric-val">24</div><div class="metric-label">crop rule files</div>
+            <div class="metric-val">54</div><div class="metric-label">operations mapped</div>
+            <div class="metric-val">10</div><div class="metric-label">crops with harvest ranges</div>
+            <div class="metric-val">37</div><div class="metric-label">states and FCT mapped to zones</div>
           </div>
         </div>
       </div>
