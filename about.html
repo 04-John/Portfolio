@@ -256,10 +256,12 @@
 
         <p class="reveal">
           Currently I serve as <strong>Lead Data Analyst and ML Engineer at Agrolinking Solutions</strong>,
-          where I designed and own a production commodity intelligence system that forecasts
-          17 agricultural markets with <span class="teal">1.7% average error</span>.
-          That number did not happen by accident. It happened because five years of analytical
-          rigour taught me how to interrogate data before trusting a model's output.
+          where I designed and own AgPIS, a production price intelligence system that forecasts
+          <span class="teal">18 agricultural commodities</span> every day.
+          This year I tested my own ML ensemble against simpler methods, found the simpler methods
+          were better, and replaced it. I also retired an accuracy figure I could no longer defend.
+          Five years of analytical rigour taught me to interrogate a model's output before trusting it,
+          including my own.
         </p>
 
         <p class="reveal">
@@ -273,7 +275,8 @@
         <p class="reveal">
           I use <strong>AI tooling deliberately</strong>, primarily Claude, as a core part of how I build.
           I am transparent about this because I think the conversation around it is mostly wrong.
-          The output is a 5-model production platform running in live daily deployment.
+          In 2026 that meant a rebuilt forecasting system, a multi-tenant product with 238 tests,
+          and three hackathon builds in a month, including a Rust smart contract.
           The skill is in system design, knowing when a model is wrong, and shipping things
           that work. I stay grounded in fundamentals through ongoing coursework so I never
           lose grip on what I am building on top of.
@@ -352,17 +355,17 @@
       <div class="philo-item reveal">
         <div class="philo-num">02</div>
         <div class="philo-title">Deploy first. Optimise from production</div>
-        <p class="philo-desc">A deployed model with 5% error beats a perfect model that never shipped. The Agrolinking platform runs daily in production. FRIDAY is live on Vercel. Shipping is the discipline.</p>
+        <p class="philo-desc">A deployed model with known error beats a perfect model that never shipped. AgPIS runs daily in production. Tickmark, Doorman, and Ownling went from idea to live in days. Shipping is the discipline.</p>
       </div>
       <div class="philo-item reveal">
         <div class="philo-num">03</div>
         <div class="philo-title">AI tooling is a methodology, not a shortcut</div>
-        <p class="philo-desc">I use Claude to build production ML systems. The output is 1.7% forecast error on 17 commodities in live production. The skill is system design and knowing when the output is wrong.</p>
+        <p class="philo-desc">I use Claude to build production systems, and I say so. The output is tested, deployed software. The skill is system design, reviewing every change, and knowing when the output is wrong.</p>
       </div>
       <div class="philo-item reveal">
         <div class="philo-num">04</div>
-        <div class="philo-title">Domain context changes the model</div>
-        <p class="philo-desc">ML for Nigerian agricultural markets is not the same problem as ML for US equity prices even if the algorithms are similar. Understanding data sparsity, offline constraints, and the actual user produces better systems.</p>
+        <div class="philo-title">Measure honestly, then improve</div>
+        <p class="philo-desc">I report accuracy against a plain baseline and state what is not built yet. ERNIE uses an explainable rule-based score because no churn labels exist to train on. A number I cannot defend does not go on the page.</p>
       </div>
     </div>
   </div>
@@ -377,17 +380,17 @@
       <div class="domain-card reveal">
         <span class="domain-icon">⬡</span>
         <div class="domain-name">Fintech and Payment Infrastructure</div>
-        <p class="domain-desc">Liquidity prediction, transaction failure detection, corridor analytics, and ML-powered decision systems for African payment networks.</p>
+        <p class="domain-desc">Liquidity prediction, churn-risk scoring, PayPal checkout flows, Stripe billing, and identity for AI shopping agents.</p>
       </div>
       <div class="domain-card reveal">
         <span class="domain-icon">◈</span>
         <div class="domain-name">DeFi and Blockchain Analytics</div>
-        <p class="domain-desc">Autonomous on-chain agents, wallet intelligence, blockchain transaction monitoring, and data infrastructure for DeFi protocols. Dune Analytics experience from Phase 2.</p>
+        <p class="domain-desc">Smart contracts on NEAR in Rust, autonomous agents on Solana, DAO treasury accounting, and on-chain data analysis. Dune Analytics experience from Phase 2.</p>
       </div>
       <div class="domain-card reveal">
         <span class="domain-icon">◎</span>
         <div class="domain-name">Agricultural Intelligence</div>
-        <p class="domain-desc">Commodity price forecasting, multi-model ensembles, harvest-cycle seasonality, and market arbitrage analytics for African agricultural markets.</p>
+        <p class="domain-desc">Commodity price forecasting, backtesting, calibrated ranges, and data quality work across sparse, delayed sources for African agricultural markets.</p>
       </div>
       <div class="domain-card reveal">
         <span class="domain-icon">◉</span>
@@ -397,12 +400,12 @@
       <div class="domain-card reveal">
         <span class="domain-icon">◫</span>
         <div class="domain-name">Product Analytics</div>
-        <p class="domain-desc">User retention modelling, churn prediction, engagement scoring, and cohort analytics for digital products in blockchain and fintech.</p>
+        <p class="domain-desc">Explainable churn-risk scoring, health scores, cohorts, anomaly detection, and alerting for fintech and wallet infrastructure products.</p>
       </div>
       <div class="domain-card reveal">
         <span class="domain-icon">◪</span>
         <div class="domain-name">Fraud Detection and Anomaly ML</div>
-        <p class="domain-desc">Clustering-based anomaly detection, cross-population statistical comparison, and near real-time scoring for ad fraud and transaction fraud.</p>
+        <p class="domain-desc">Clustering-based anomaly detection with statistical validation and threshold trade-off analysis for ad fraud, plus bot and scalper defence at checkout.</p>
       </div>
     </div>
   </div>
@@ -429,7 +432,7 @@
         <div class="skill-entry"><span class="skill-name">FastAPI</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="86"></div></div></div>
         <div class="skill-entry"><span class="skill-name">React and TypeScript</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="74"></div></div></div>
         <div class="skill-entry"><span class="skill-name">SQL and PostgreSQL</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="85"></div></div></div>
-        <div class="skill-entry"><span class="skill-name">Streamlit</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="88"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Node and Next.js</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="76"></div></div></div>
         <div class="skill-entry"><span class="skill-name">pytest</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="78"></div></div></div>
       </div>
       <div class="skill-group reveal">
@@ -442,11 +445,12 @@
       </div>
       <div class="skill-group reveal">
         <span class="skill-group-label">Blockchain and AI</span>
+        <div class="skill-entry"><span class="skill-name">NEAR and Rust contracts</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="70"></div></div></div>
         <div class="skill-entry"><span class="skill-name">Solana and Web3</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="73"></div></div></div>
         <div class="skill-entry"><span class="skill-name">LangChain</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="71"></div></div></div>
         <div class="skill-entry"><span class="skill-name">LLM integration (Claude API)</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="85"></div></div></div>
         <div class="skill-entry"><span class="skill-name">Prompt engineering</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="92"></div></div></div>
-        <div class="skill-entry"><span class="skill-name">npm SDK development</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="70"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">MCP servers and agent tooling</span><div class="skill-bar-wrap"><div class="skill-bar" data-width="78"></div></div></div>
       </div>
     </div>
   </div>

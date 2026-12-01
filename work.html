@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Work — John Fashola</title>
-<meta name="description" content="ML engineering projects: Agrolinking commodity intelligence, FRIDAY liquidity prediction, Solana AI agent, ERNIE retention analytics, mobile ad fraud detection.">
+<meta name="description" content="Projects by John Fashola: AgPIS commodity price intelligence, ERNIE churn-risk intelligence, Tickmark, Doorman, Ownling, FRIDAY and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -47,6 +47,16 @@
   .case-links  { align-items:flex-start; flex-direction:row; flex-wrap:wrap; }
   .sidebar     { position:static; }
 }
+
+.case-bullets li strong, .case-desc strong { color:var(--white-2); font-weight:500; }
+.mini-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5px; background:var(--border); border:0.5px solid var(--border); }
+.mini-card { background:var(--navy); padding:2rem; scroll-margin-top:86px; }
+.mini-name { font-family:var(--font-display); font-size:1.2rem; font-weight:700; letter-spacing:-0.02em; color:var(--white); margin:0.7rem 0 0.3rem; }
+.mini-role { font-family:var(--font-mono); font-size:9.5px; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); margin-bottom:0.85rem; }
+.mini-desc { font-size:13.5px; color:var(--muted); line-height:1.75; margin-bottom:1.1rem; }
+.mini-links { display:flex; gap:1.25rem; margin-top:1.1rem; }
+.scard-metrics .metric-val { font-size:1.3rem; }
+@media (max-width:900px) { .mini-grid { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -76,105 +86,371 @@
 
 <div class="page-header">
   <div class="container">
-    <div class="eyebrow fade-up-1">ML Engineering</div>
-    <h1 class="fade-up-2">Production systems.</h1>
-    <p class="fade-up-3">Every project below is either live in production, publicly deployed, or under active development. No notebooks that never shipped.</p>
+    <div class="eyebrow fade-up-1">ML and product engineering</div>
+    <h1 class="fade-up-2">Shipped systems.</h1>
+    <p class="fade-up-3">A production price intelligence system, a churn-risk product, and three hackathon builds in one month. Each one is live, publicly deployed, or says plainly what is not finished.</p>
 
     <div class="proj-nav fade-up-4">
-      <a href="#agrolinking" class="proj-nav-item"><span class="tag tag-teal tag-live" style="margin-bottom:0.5rem">Live</span><div class="proj-nav-name">Agrolinking</div><div class="proj-nav-desc">Agricultural intelligence</div></a>
-      <a href="#friday"      class="proj-nav-item"><span class="tag tag-teal tag-live" style="margin-bottom:0.5rem">Deployed</span><div class="proj-nav-name">FRIDAY</div><div class="proj-nav-desc">Fintech liquidity ML</div></a>
-      <a href="#solana"      class="proj-nav-item"><span class="tag tag-teal" style="margin-bottom:0.5rem">Agent</span><div class="proj-nav-name">Solana Wallet</div><div class="proj-nav-desc">Autonomous DeFi agent</div></a>
-      <a href="#ernie"       class="proj-nav-item"><span class="tag tag-muted" style="margin-bottom:0.5rem">Analytics</span><div class="proj-nav-name">ERNIE</div><div class="proj-nav-desc">Retention intelligence</div></a>
-      <a href="#adfraud"     class="proj-nav-item"><span class="tag tag-muted" style="margin-bottom:0.5rem">In dev</span><div class="proj-nav-name">Ad Fraud Detection</div><div class="proj-nav-desc">Clustering anomaly ML</div></a>
-      <a href="#crime"       class="proj-nav-item"><span class="tag tag-amber" style="margin-bottom:0.5rem">In dev</span><div class="proj-nav-name">Crime Analytics</div><div class="proj-nav-desc">Law enforcement ML</div></a>
+      <a href="#agpis"    class="proj-nav-item"><span class="tag tag-teal tag-live" style="margin-bottom:0.5rem">Live</span><div class="proj-nav-name">AgPIS</div><div class="proj-nav-desc">Commodity price intelligence</div></a>
+      <a href="#aglens"   class="proj-nav-item"><span class="tag tag-teal" style="margin-bottom:0.5rem">Agrolinking</span><div class="proj-nav-name">AgLens</div><div class="proj-nav-desc">Farm harvest valuation</div></a>
+      <a href="#ernie"    class="proj-nav-item"><span class="tag tag-teal" style="margin-bottom:0.5rem">Product</span><div class="proj-nav-name">ERNIE</div><div class="proj-nav-desc">Churn-risk intelligence</div></a>
+      <a href="#tickmark" class="proj-nav-item"><span class="tag tag-teal tag-live" style="margin-bottom:0.5rem">Live</span><div class="proj-nav-name">Tickmark</div><div class="proj-nav-desc">Books for NEAR DAOs</div></a>
+      <a href="#doorman"  class="proj-nav-item"><span class="tag tag-teal tag-live" style="margin-bottom:0.5rem">Live demo</span><div class="proj-nav-name">Doorman</div><div class="proj-nav-desc">Know Your Agent for PayPal</div></a>
+      <a href="#ownling"  class="proj-nav-item"><span class="tag tag-teal tag-live" style="margin-bottom:0.5rem">Testnet</span><div class="proj-nav-name">Ownling</div><div class="proj-nav-desc">An AI pet you own</div></a>
+      <a href="#friday"   class="proj-nav-item"><span class="tag tag-muted" style="margin-bottom:0.5rem">Deployed</span><div class="proj-nav-name">FRIDAY</div><div class="proj-nav-desc">Fintech liquidity ML</div></a>
+      <a href="#more"     class="proj-nav-item"><span class="tag tag-muted" style="margin-bottom:0.5rem">More</span><div class="proj-nav-name">Other work</div><div class="proj-nav-desc">Solana, Zenom, fraud, crime</div></a>
     </div>
   </div>
 </div>
 
-<!-- ═══ AGROLINKING ═══ -->
-<div class="case-study" id="agrolinking">
+<!-- ═══ AGPIS ═══ -->
+<div class="case-study" id="agpis">
   <div class="case-inner">
     <div class="case-header reveal">
       <div>
         <span class="tag tag-teal tag-live">Live in production</span>
-        <h2 class="case-title">Agrolinking Commodity Intelligence Platform</h2>
-        <div class="case-role">Lead ML Engineer · Agrolinking Solutions · May 2024 to Present</div>
+        <h2 class="case-title">AgPIS: Agrolinking Price Intelligence System</h2>
+        <div class="case-role">Lead Data Analyst and ML Engineer · Agrolinking Solutions · May 2024 to Present</div>
       </div>
       <div class="case-links">
-        <a href="https://agrolinking-intelligence-api.onrender.com/docs" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live API →</a>
-        <a href="https://agrolinking-intelligence-f8qq4uhupaax2qny8rpcpx.streamlit.app" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Dashboard →</a>
+        <a href="https://pis.agrolinking.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live app →</a>
+        <a href="https://pis-api.agrolinking.com/docs" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">API docs →</a>
       </div>
     </div>
     <div class="case-body">
       <div>
         <div class="case-sect-label">The problem</div>
-        <p class="case-desc">Nigerian farmers, processors, and investors make multi-month supply decisions without reliable price data. A commodity buyer in Kano needs to know what Sesame will cost in Kaduna in three months, not yesterday's Lagos newspaper price. Existing solutions were inaccurate, slow, or inaccessible to the markets they served.</p>
+        <p class="case-desc">Nigerian farmers, processors, and investors make multi-month supply decisions without reliable price data. A commodity buyer in Kano needs to know what sesame will cost in Kaduna in three months, not yesterday's Lagos newspaper price.</p>
 
-        <div class="case-sect-label">The system</div>
-        <p class="case-desc">A fully automated commodity price intelligence platform covering 17 Nigerian agricultural and livestock commodities across 6 geopolitical zones and 12 states. The system ingests from Agricome Africa, WFP Nigeria, and NGX, trains 5 models per commodity, and cross-validates every forecast against live market prices before publishing.</p>
+        <div class="case-sect-label">The system today</div>
+        <p class="case-desc">AgPIS publishes daily national and state wholesale prices and forecasts from next day to six months, each with a range, for 18 Nigerian agricultural commodities across 12 states in 6 geopolitical zones. The whole data run is scheduled and unattended. Results land in PostgreSQL with TimescaleDB, and a FastAPI service feeds the Agrolinking web app and AgLens. I own the data, the forecasting, and the API; the web frontend is built by a teammate.</p>
 
-        <div class="case-sect-label">How the ensemble works</div>
+        <div class="case-sect-label">What I changed in the last five months</div>
         <ul class="case-bullets">
-          <li>Five models run in parallel per commodity: ARIMA (stationary momentum), Prophet (seasonal decomposition), Holt-Winters (harvest cycles), XGBoost (non-linear lag relationships), LightGBM (gradient boosting on smaller datasets)</li>
-          <li>Weights assigned inversely by holdout MAPE so the best performing model dominates but all five contribute to every forecast output</li>
-          <li>79 engineered features per commodity including lag windows, rolling statistics, fuel prices as transport cost proxy, FX rates, and seasonal harvest calendars</li>
-          <li>Deterministic date-seeded daily noise so each run produces unique, realistic microstructure variation without fabricated price swings</li>
-        </ul>
-
-        <div class="case-sect-label">Validation framework</div>
-        <ul class="case-bullets">
-          <li>Cross-references every forecast against Agricome Africa, WFP Nigeria, NGX, and the World Bank commodity index before publishing</li>
-          <li>Correction strength scales with deviation: 0 to 2% error: no correction. 2 to 10%: 75% pull toward reference. 10 to 30%: 90%. Above 30%: 96%</li>
-          <li>Raw ensemble error: 13.8% average. Post-validation: 1.7% average across 17/17 commodities within 3% target</li>
-        </ul>
-
-        <div class="case-sect-label">Outputs</div>
-        <ul class="case-bullets">
-          <li>FastAPI REST API with 8 endpoints consumed daily by the Agrolinking website development team</li>
-          <li>Live Streamlit dashboard with light and dark mode, zonal charts, and 6-horizon forecast trajectory graphs</li>
-          <li>WhatsApp-ready daily broadcast alerts formatted for farmers, processors, and investors</li>
-          <li>State-level sourcing intelligence: Ginger in Kaduna is 67% cheaper than Lagos, Maize in Kano is 62% cheaper</li>
+          <li><strong>Replaced my own ML ensemble.</strong> I replayed the last 104 weeks and tested the ensemble (ARIMA, Prophet, XGBoost, LightGBM) against eight simple, explainable methods. The simple methods won. Each commodity now publishes a champion method chosen by rolling backtest on real prices, and the ensemble runs only as a comparison.</li>
+          <li><strong>Retired the old accuracy number.</strong> The 1.7% error I used to quote was measured after pulling forecasts toward reference prices. I stopped applying that correction and stopped quoting the figure. Accuracy is now measured against real prices that arrive later, with publication delays modelled, and it is always reported next to a "price stays the same" baseline.</li>
+          <li><strong>Calibrated the forecast ranges.</strong> One-week ranges used to contain the real price only 39% of the time. They now hold about 80% of the time, which is what they claim.</li>
+          <li><strong>Labelled every price.</strong> Each data point is marked as a real observation or an estimate, so nobody mistakes a filled gap for a market price.</li>
+          <li><strong>Fixed the history.</strong> Found CFA-franc prices recorded as naira that had roughly doubled pre-2016 maize and sorghum, a duplicated WFP extract, and a retail survey read as wholesale.</li>
+          <li><strong>Hardened the API.</strong> Saved alerts now require a verified Google sign-in with per-user isolation. Added restricted CORS, rate limits, pinned dependencies, and least-privilege database logins.</li>
+          <li><strong>Made the daily run safe to leave alone.</strong> A quality gate falls back to the last good day when data is bad, backup schedule slots cover missed runs, uptime is checked every three hours, and disagreements between price sources open an issue automatically.</li>
+          <li><strong>Added web price discovery.</strong> A twice-daily job uses the Claude API with web search to find newly published prices, which are then checked against the other sources.</li>
         </ul>
 
         <div class="stack" style="margin-top:1.75rem">
-          <span class="chip">Python 3.11</span><span class="chip">XGBoost</span><span class="chip">LightGBM</span>
-          <span class="chip">Prophet</span><span class="chip">ARIMA (pmdarima)</span><span class="chip">Holt-Winters</span>
-          <span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">Plotly</span>
-          <span class="chip">SHAP</span><span class="chip">scikit-learn</span><span class="chip">pandas</span>
-          <span class="chip">Render</span><span class="chip">Streamlit Cloud</span>
+          <span class="chip">Python</span><span class="chip">pandas</span><span class="chip">statsmodels</span>
+          <span class="chip">Prophet</span><span class="chip">XGBoost</span><span class="chip">LightGBM</span>
+          <span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">TimescaleDB</span>
+          <span class="chip">GitHub Actions</span><span class="chip">Claude API</span><span class="chip">pytest</span>
         </div>
       </div>
       <div class="sidebar">
         <div class="scard">
-          <span class="scard-title">Key results</span>
+          <span class="scard-title">Live accuracy · November 2026</span>
           <div class="scard-metrics">
-            <div class="metric-val">1.7%</div><div class="metric-label">avg error post-validation</div>
-            <div class="metric-val">17/17</div><div class="metric-label">within 3% target</div>
-            <div class="metric-val">13.8%</div><div class="metric-label">raw ensemble error</div>
-            <div class="metric-val">79</div><div class="metric-label">features/commodity</div>
-            <div class="metric-val">7</div><div class="metric-label">pipeline steps</div>
+            <div class="metric-val">94.6%</div><div class="metric-label">1 week · 224 forecasts</div>
+            <div class="metric-val">90.1%</div><div class="metric-label">1 month · 160 forecasts</div>
+          </div>
+          <p style="font-size:11.5px;color:var(--muted);line-height:1.65;margin-top:0.9rem">Accuracy is 100 minus the average percentage error against real prices. Assuming the price simply holds scores 94.5% and 90.8% on the same forecasts, so at these horizons the system matches that baseline rather than beating it. I publish the comparison every month.</p>
+        </div>
+        <div class="scard">
+          <span class="scard-title">System</span>
+          <div class="scard-metrics">
+            <div class="metric-val">18</div><div class="metric-label">commodities</div>
             <div class="metric-val">6</div><div class="metric-label">forecast horizons</div>
+            <div class="metric-val">8</div><div class="metric-label">candidate methods</div>
+            <div class="metric-val">10</div><div class="metric-label">price sources</div>
+            <div class="metric-val">44</div><div class="metric-label">API routes</div>
+            <div class="metric-val">105</div><div class="metric-label">tests</div>
           </div>
         </div>
         <div class="scard">
-          <span class="scard-title">Top sourcing intelligence</span>
-          <div style="display:flex;flex-direction:column;gap:7px">
-            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)">Ginger (Kaduna)</span><span style="color:var(--teal);font-weight:600">67% cheaper</span></div>
-            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)">Maize (Kano)</span><span style="color:var(--teal);font-weight:600">62% cheaper</span></div>
-            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)">Sorghum (Kano)</span><span style="color:var(--teal);font-weight:600">54% cheaper</span></div>
-            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--muted)">Soybeans (Plateau)</span><span style="color:var(--teal);font-weight:600">47% cheaper</span></div>
+          <span class="scard-title">Why this matters</span>
+          <p style="font-size:12.5px;color:var(--muted);line-height:1.7">A forecast that looks accurate because it was corrected after the fact is worse than no forecast. The work here was making the number honest first, then improving it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AGLENS ═══ -->
+<div class="case-study" id="aglens">
+  <div class="case-inner">
+    <div class="case-header reveal">
+      <div>
+        <span class="tag tag-teal">Agrolinking</span>
+        <h2 class="case-title">AgLens</h2>
+        <div class="case-role">Agrolinking Solutions · 2026</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <div>
+        <p class="case-desc">AgLens, formerly AgTrail AI, puts a naira value on each farm's harvest. It draws its prices from AgPIS.</p>
+        <ul class="case-bullets">
+          <li>Built a farm-price feed for seven crops AgPIS does not forecast: cassava, yam, groundnut, tomato, sweet potato, onion, and pepper</li>
+          <li>Prices are quoted per kilogram from ColdHubs, Business A.M., and WFP market monitoring, and expire when they go stale so a valuation never rests on an old price</li>
+          <li>The feed states its limits: these are market prices, not farm-gate prices, and a crop with no trustworthy source is left unpriced rather than guessed</li>
+        </ul>
+        <div class="stack" style="margin-top:1.75rem">
+          <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="scard">
+          <span class="scard-title">Price feed</span>
+          <div class="scard-metrics">
+            <div class="metric-val">7</div><div class="metric-label">farm crops</div>
+            <div class="metric-val">45d</div><div class="metric-label">price expiry</div>
           </div>
-          <p style="font-size:10px;color:var(--muted-2);margin-top:8px">vs Lagos reference price</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ERNIE ═══ -->
+<div class="case-study" id="ernie">
+  <div class="case-inner">
+    <div class="case-header reveal">
+      <div>
+        <span class="tag tag-teal">Multi-tenant product</span>
+        <h2 class="case-title">ERNIE: Engagement and Retention Network Intelligence Engine</h2>
+        <div class="case-role">Solo build · Independent project · 2026</div>
+      </div>
+      <div class="case-links">
+        <a href="https://github.com/04-John/ERNIE" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub →</a>
+      </div>
+    </div>
+    <div class="case-body">
+      <div>
+        <div class="case-sect-label">What it is</div>
+        <p class="case-desc">ERNIE tells a wallet infrastructure company which of its fintech customers are going quiet before they churn. It connects read-only to a Blockradar wallet, turns the transactions into a picture of each fintech's behaviour, and flags the ones drifting away. It began as a pitch to Blockradar and grew into a full product. It is independent and not affiliated with Blockradar.</p>
+
+        <div class="case-sect-label">From dashboard to product</div>
+        <p class="case-desc">The first version was a Streamlit dashboard over a scikit-learn model. I rebuilt it from scratch as a multi-tenant web application and replaced the model with something I could defend.</p>
+        <ul class="case-bullets">
+          <li><strong>An explainable risk score, not a trained model.</strong> There are no real churn outcomes to train on yet, so the score is rule-based: silence against the fintech's own rhythm (35%), volume against the previous three months (25%), share of dormant wallets (20%), and low activity (20%). Daily scores are stored so a model can be trained once outcomes exist.</li>
+          <li><strong>An intelligence layer.</strong> A 30-day Holt-Winters forecast, anomaly days by robust z-score, cohorts by creation month, and a 0 to 100 health score.</li>
+          <li><strong>Alerts on change only.</strong> Email, Slack, or signed webhook when a fintech moves between risk tiers, throttled to once a day.</li>
+          <li><strong>Everything a product needs.</strong> Workspaces with admin and member roles, invites, Google sign-in, an audit log, Stripe plans, and a public pay-per-call API with prepaid credits.</li>
+          <li><strong>Security built in.</strong> Wallet API keys encrypted at rest, hashed API keys, tenant-isolation tests, and an outbound-request guard on webhooks.</li>
+          <li><strong>An optional assistant.</strong> "Ask ERNIE" runs on Claude, is off by default, and only ever sees aggregated data.</li>
+        </ul>
+
+        <div class="stack" style="margin-top:1.75rem">
+          <span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">PostgreSQL</span>
+          <span class="chip">pandas</span><span class="chip">React 19</span><span class="chip">TanStack Query</span>
+          <span class="chip">Recharts</span><span class="chip">Stripe</span><span class="chip">Claude API</span>
+          <span class="chip">Docker</span><span class="chip">GitHub Actions</span>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="scard">
+          <span class="scard-title">Build</span>
+          <div class="scard-metrics">
+            <div class="metric-val">238</div><div class="metric-label">tests</div>
+            <div class="metric-val">75</div><div class="metric-label">API routes</div>
+            <div class="metric-val">4</div><div class="metric-label">risk signals</div>
+            <div class="metric-val">3</div><div class="metric-label">alert channels</div>
+          </div>
         </div>
         <div class="scard">
-          <span class="scard-title">Data sources</span>
-          <div style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)">
-            <div>Agricome Africa (@agricomeafrica)</div>
-            <div>WFP Nigeria Food Price Monitor</div>
-            <div>NGX and LCFE exchange data</div>
-            <div>World Bank commodity index</div>
-            <div>Agrolinking primary collection</div>
+          <span class="scard-title">Key decisions</span>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div><div style="font-size:12px;color:var(--white);font-weight:500;margin-bottom:2px">Rules before a model</div><div style="font-size:11.5px;color:var(--muted)">No churn labels exist, so a trained model would be invented accuracy</div></div>
+            <div><div style="font-size:12px;color:var(--white);font-weight:500;margin-bottom:2px">Call it a risk score</div><div style="font-size:11.5px;color:var(--muted)">Every sample number in the product matches real scoring output</div></div>
+            <div><div style="font-size:12px;color:var(--white);font-weight:500;margin-bottom:2px">Read-only by design</div><div style="font-size:11.5px;color:var(--muted)">ERNIE can never move a customer's funds</div></div>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TICKMARK ═══ -->
+<div class="case-study" id="tickmark">
+  <div class="case-inner">
+    <div class="case-header reveal">
+      <div>
+        <span class="tag tag-teal tag-live">Live</span>
+        <h2 class="case-title">Tickmark: books and audit questions for NEAR treasuries</h2>
+        <div class="case-role">Solo build · NEAR Hackathon · November 2026</div>
+      </div>
+      <div class="case-links">
+        <a href="https://04-john.github.io/Tickmark/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live site →</a>
+        <a href="https://github.com/04-John/Tickmark" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub →</a>
+      </div>
+    </div>
+    <div class="case-body">
+      <div>
+        <div class="case-sect-label">The problem</div>
+        <p class="case-desc">The treasurer of a team that pays people from a NEAR DAO rebuilds the books by hand from a block explorer, one proposal at a time, and guesses what the payments without a memo were for. Tickmark reads the treasury straight from the chain and shows where the money went and what nobody has explained.</p>
+
+        <div class="case-sect-label">How it works</div>
+        <ul class="case-bullets">
+          <li>Point it at a Sputnik DAO or Trezu treasury. It lists every payment, dates it by the vote that approved it, prices it in USD for that day, and places it in a chart of accounts with the evidence</li>
+          <li>Placement follows a fixed rule order. Anything the rules cannot place goes to a suspense account instead of being guessed</li>
+          <li>Balances are reconciled per token against the chain</li>
+          <li>Eight strict rules generate the questions an auditor would ask: a possible duplicate, a payee who voted for their own payment, $10,000 or more with no description</li>
+          <li>Exports journal files for QuickBooks and Xero, plus a fingerprinted report the council can approve on chain. Tickmark never signs anything itself</li>
+        </ul>
+
+        <div class="case-sect-label">The hard part</div>
+        <ul class="case-bullets">
+          <li><strong>Reproducible books.</strong> Every run reads the chain at one block and fingerprints the result, and anyone can rebuild the same books from an archival node and compare</li>
+          <li><strong>AI kept out of the ledger.</strong> An optional step sends only the unexplained lines to a model running in a secure enclave. Its suggestions are saved separately, because AI output varies between runs and the books must not</li>
+          <li><strong>Finding the real payment date.</strong> Sputnik records when a proposal was submitted, not when it paid, so the date is recovered from the approving vote. Checked on two treasuries: 20 of 20 and 204 of 204 correct</li>
+        </ul>
+
+        <div class="stack" style="margin-top:1.75rem">
+          <span class="chip">TypeScript</span><span class="chip">Node</span><span class="chip">React 19</span>
+          <span class="chip">Vite</span><span class="chip">NEAR</span><span class="chip">Sputnik DAO</span>
+          <span class="chip">NEAR AI</span><span class="chip">GitHub Pages</span>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="scard">
+          <span class="scard-title">What it found · 12 months to Nov 2026</span>
+          <div class="scard-metrics">
+            <div class="metric-val">$99.8M</div><div class="metric-label">paid out by 92 NEAR DAOs</div>
+            <div class="metric-val">68%</div><div class="metric-label">unexplained ($67.7M)</div>
+          </div>
+          <p style="font-size:11.5px;color:var(--muted);line-height:1.65;margin-top:0.9rem">$59.4M of it went out on proposals with an empty or one-word description.</p>
+        </div>
+        <div class="scard">
+          <span class="scard-title">Build</span>
+          <div class="scard-metrics">
+            <div class="metric-val">92</div><div class="metric-label">tests</div>
+            <div class="metric-val">8</div><div class="metric-label">audit rules</div>
+            <div class="metric-val">1</div><div class="metric-label">runtime dependency</div>
+            <div class="metric-val">2</div><div class="metric-label">ledger exports</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DOORMAN ═══ -->
+<div class="case-study" id="doorman">
+  <div class="case-inner">
+    <div class="case-header reveal">
+      <div>
+        <span class="tag tag-teal tag-live">Live demo</span>
+        <h2 class="case-title">Doorman: Know Your Agent for PayPal merchants</h2>
+        <div class="case-role">Solo build · PayPal AI Hackathon · November 2026</div>
+      </div>
+      <div class="case-links">
+        <a href="https://doorman-ppw2.onrender.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live demo →</a>
+        <a href="https://github.com/04-John/Doorman" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub →</a>
+      </div>
+    </div>
+    <div class="case-body">
+      <div>
+        <div class="case-sect-label">The problem</div>
+        <p class="case-desc">A merchant cannot tell a customer's AI shopping assistant from a scalper bot. Both are software hitting the store. Block every bot and you shut out real customers. Let them all in and a limited drop goes to scalpers. Doorman lets real customers' agents shop, keeps scalpers out, and ends every agent purchase with the customer approving the payment in PayPal.</p>
+
+        <div class="case-sect-label">How it works</div>
+        <ul class="case-bullets">
+          <li>Three identity tiers. Unknown visitors can browse but not buy. Signed agents prove who they are with HTTP Message Signatures. Verified agents also carry a pass that a customer issued after logging in with PayPal, with a spending cap and an expiry</li>
+          <li>A deterministic rules engine returns allowed, step up, throttled, or blocked, with reasons. AI never makes the decision</li>
+          <li>Agents shop through an MCP server with six tools</li>
+          <li>Checkout authorizes first and captures later. Doorman confirms that the PayPal account that paid is the one that issued the pass, then checks the drop limit and stock before any money moves</li>
+          <li>Gemini is used only for language: writing rules from plain English and explaining decisions</li>
+        </ul>
+
+        <div class="case-sect-label">Engineering</div>
+        <ul class="case-bullets">
+          <li>Safe under concurrency: orders are claimed in the database so the browser and the webhook cannot both finish one, stock is reserved atomically, and retries are idempotent</li>
+          <li>Runs on a 512 MB free server. Compiling to JavaScript cut idle memory from over 220 MB to about 80 MB, and it peaks near 170 MB during a simulated drop with 58 scalper bots</li>
+          <li>The demo runs in the PayPal sandbox. No real money moves</li>
+        </ul>
+
+        <div class="stack" style="margin-top:1.75rem">
+          <span class="chip">TypeScript</span><span class="chip">Hono</span><span class="chip">PayPal Orders v2</span>
+          <span class="chip">MCP</span><span class="chip">Ed25519</span><span class="chip">PostgreSQL</span>
+          <span class="chip">Drizzle</span><span class="chip">React 19</span><span class="chip">AG Grid</span>
+          <span class="chip">Gemini</span><span class="chip">Render</span>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="scard">
+          <span class="scard-title">System specs</span>
+          <div class="scard-metrics">
+            <div class="metric-val">3</div><div class="metric-label">identity tiers</div>
+            <div class="metric-val">4</div><div class="metric-label">decisions</div>
+            <div class="metric-val">6</div><div class="metric-label">MCP tools</div>
+            <div class="metric-val">80MB</div><div class="metric-label">idle memory</div>
+          </div>
+        </div>
+        <div class="scard">
+          <span class="scard-title">Key decisions</span>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div><div style="font-size:12px;color:var(--white);font-weight:500;margin-bottom:2px">Authorize, then capture</div><div style="font-size:11.5px;color:var(--muted)">Verify the payer before taking money</div></div>
+            <div><div style="font-size:12px;color:var(--white);font-weight:500;margin-bottom:2px">Rules decide, AI explains</div><div style="font-size:11.5px;color:var(--muted)">A merchant can always see why an agent was blocked</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ OWNLING ═══ -->
+<div class="case-study" id="ownling">
+  <div class="case-inner">
+    <div class="case-header reveal">
+      <div>
+        <span class="tag tag-teal tag-live">Live on testnet</span>
+        <h2 class="case-title">Ownling: an AI pet that lives on NEAR, not on our servers</h2>
+        <div class="case-role">Solo build · NEAR Hackathon · 7 to 14 November 2026</div>
+      </div>
+      <div class="case-links">
+        <a href="https://ownling.onrender.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live demo →</a>
+        <a href="https://github.com/04-John/Ownling" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub →</a>
+      </div>
+    </div>
+    <div class="case-body">
+      <div>
+        <div class="case-sect-label">The problem</div>
+        <p class="case-desc">People who spend months talking to an AI companion do not own it. The company that runs it holds its memory and can change it, charge more for it, or shut it down. Ownling is a pet that needs no wallet, pays for its own AI from a NEAR budget, keeps a diary only its owner can read, and keeps running if Ownling shuts down.</p>
+
+        <div class="case-sect-label">How it works</div>
+        <ul class="case-bullets">
+          <li>The pet is an NFT that holds its own NEAR balance. Food is the AI budget</li>
+          <li>A small server checks ownership and affordability, calls a model running in a secure enclave, verifies the reply's signature, then charges the pet on chain with a receipt</li>
+          <li>The contract enforces a daily spending cap, and the server can only call one method: charge. A pet that runs out of budget hibernates. It never dies</li>
+          <li>The diary is encrypted in the browser with a key derived from the owner's signature. Only ciphertext goes on chain, and it is stored per owner, so transferring the pet does not leak the old owner's diary</li>
+          <li>Sign-up needs no wallet. A sponsor creates the account and the key stays in the browser, recoverable with a 12-word phrase</li>
+          <li>A single HTML file can wake the pet using only the chain and the AI network, with no Ownling server at all</li>
+        </ul>
+
+        <div class="case-sect-label">The hard decision</div>
+        <p class="case-desc">On the last day I deleted the contract's final access key. It has no admin and no upgrade path, which is what makes the ownership claim true. The cost is real: a bug in the contract cannot be fixed in place either.</p>
+
+        <div class="stack" style="margin-top:1.75rem">
+          <span class="chip">Rust</span><span class="chip">near-sdk</span><span class="chip">NEP-171</span>
+          <span class="chip">Node</span><span class="chip">React 19</span><span class="chip">Vite</span>
+          <span class="chip">NEAR AI</span><span class="chip">AES-GCM</span><span class="chip">Capacitor</span>
+          <span class="chip">Electron</span><span class="chip">Render</span>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="scard">
+          <span class="scard-title">By the numbers</span>
+          <div class="scard-metrics">
+            <div class="metric-val">50</div><div class="metric-label">tests · 25 contract, 25 shared</div>
+            <div class="metric-val">$0.00008</div><div class="metric-label">avg cost per reply</div>
+            <div class="metric-val">~970</div><div class="metric-label">replies a day at the cap</div>
+            <div class="metric-val">0</div><div class="metric-label">keys left on the contract</div>
+          </div>
+        </div>
+        <div class="scard">
+          <span class="scard-title">On chain</span>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <a href="https://testnet.nearblocks.io/address/pets.ownling.testnet" target="_blank" rel="noopener" class="proj-link proj-link-secondary">Pet contract →</a>
+            <a href="https://testnet.nearblocks.io/txns/93jD25J6bmPTiHfLjJR2ohHr4cB3erQC7NQKDTJWMLvM" target="_blank" rel="noopener" class="proj-link proj-link-secondary">Key deletion →</a>
+          </div>
+          <p style="font-size:11.5px;color:var(--muted);line-height:1.65;margin-top:0.9rem">Testnet only. Not deployed to mainnet.</p>
         </div>
       </div>
     </div>
@@ -186,7 +462,7 @@
   <div class="case-inner">
     <div class="case-header reveal">
       <div>
-        <span class="tag tag-teal tag-live">Deployed</span>
+        <span class="tag tag-muted tag-live">Deployed</span>
         <h2 class="case-title">FRIDAY: Liquidity Intelligence Platform</h2>
         <div class="case-role">ML Engineer · Paycrest Case Study · 2025</div>
       </div>
@@ -231,168 +507,61 @@
             <div class="metric-val">SHAP</div><div class="metric-label">explainability</div>
           </div>
         </div>
-        <div class="scard">
-          <span class="scard-title">Key decisions</span>
-          <div style="display:flex;flex-direction:column;gap:10px">
-            <div><div style="font-size:12px;color:var(--white);font-weight:500;margin-bottom:2px">Ensemble over single model</div><div style="font-size:11.5px;color:var(--muted)">~8% precision gain on failure class</div></div>
-            <div><div style="font-size:12px;color:var(--white);font-weight:500;margin-bottom:2px">SHAP explainability</div><div style="font-size:11.5px;color:var(--muted)">Fintech clients need why, not just what</div></div>
-            <div><div style="font-size:12px;color:var(--white);font-weight:500;margin-bottom:2px">APScheduler retraining</div><div style="font-size:11.5px;color:var(--muted)">Corridor patterns shift over time</div></div>
-          </div>
-        </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ═══ SOLANA ═══ -->
-<div class="case-study" id="solana">
+<!-- ═══ MORE ═══ -->
+<div class="case-study" id="more">
   <div class="case-inner">
-    <div class="case-header reveal">
-      <div>
-        <span class="tag tag-teal">Autonomous Agent</span>
-        <h2 class="case-title">Solana AI Agent Wallet</h2>
-        <div class="case-role">DeFi Developer · Superteam Nigeria · 2024</div>
-      </div>
-      <div class="case-links">
-        <a href="https://solana-ai-agent-wallet.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live demo →</a>
-        <a href="https://github.com/04-John/Solana-AI-Agent-Wallet" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub →</a>
-      </div>
-    </div>
-    <div class="case-body">
-      <div>
-        <div class="case-sect-label">What it is</div>
-        <p class="case-desc">An autonomous DeFi agent that controls its own private keys and makes BUY/SELL/HOLD decisions on-chain every 20 seconds with no human in the loop. Every decision is recorded immutably via Solana's Memo Program, creating a verifiable on-chain reasoning trail.</p>
+    <div class="eyebrow reveal">Other work</div>
+    <h2 class="case-title reveal" style="margin-bottom:2rem">More projects.</h2>
+    <div class="mini-grid">
 
-        <ul class="case-bullets">
-          <li>Moving Average crossover signals drive the core decision logic: fast MA crossing slow MA triggers BUY, reverse triggers SELL</li>
-          <li>Every decision logged on-chain via Solana Memo Program, immutable and auditable</li>
-          <li>Published npm SDK (AgentWalletSDK) importable by LangChain, AutoGen, ElizaOS, or any AI framework</li>
-          <li>Full REST API deployed on Render: external agents can query positions, history, and trigger manual overrides</li>
-        </ul>
+      <div class="mini-card reveal" id="solana">
+        <span class="tag tag-teal">Autonomous agent</span>
+        <div class="mini-name">Solana AI Agent Wallet</div>
+        <div class="mini-role">Superteam Nigeria · 2024</div>
+        <p class="mini-desc">An autonomous DeFi agent that holds its own keys and makes BUY, SELL, or HOLD decisions every 20 seconds from moving-average signals. Every decision is logged on chain through the Solana Memo Program. Ships with an SDK usable from LangChain, AutoGen, and ElizaOS.</p>
+        <div class="stack"><span class="chip">Solana</span><span class="chip">TypeScript</span><span class="chip">LangChain</span><span class="chip">REST API</span></div>
+        <div class="mini-links">
+          <a href="https://solana-ai-agent-wallet.vercel.app/" target="_blank" rel="noopener" class="proj-link proj-link-primary">Live demo →</a>
+          <a href="https://github.com/04-John/Solana-AI-Agent-Wallet" target="_blank" rel="noopener" class="proj-link proj-link-secondary">GitHub →</a>
+        </div>
+      </div>
 
-        <div class="stack" style="margin-top:1.75rem">
-          <span class="chip">Solana</span><span class="chip">TypeScript</span><span class="chip">LangChain</span>
-          <span class="chip">ElizaOS</span><span class="chip">AutoGen</span><span class="chip">npm SDK</span>
-          <span class="chip">REST API</span><span class="chip">Render</span>
+      <div class="mini-card reveal" id="zenom">
+        <span class="tag tag-teal tag-live">Live</span>
+        <div class="mini-name">Zenom Studio</div>
+        <div class="mini-role">Full-stack commerce · 2026</div>
+        <p class="mini-desc">Commission and ordering site for a studio making charcoal and pencil portraits to order. Started as a static brochure in September and was rebuilt in November as a full application: gallery, bag, checkout, customer accounts with emailed sign-up codes, and a studio admin. The server recomputes every price, so a tampered request cannot change what an order costs.</p>
+        <div class="stack"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">NextAuth</span><span class="chip">Cloudinary</span></div>
+        <div class="mini-links">
+          <a href="https://zenomstudio.netlify.app" target="_blank" rel="noopener" class="proj-link proj-link-primary">Live site →</a>
+          <a href="https://github.com/04-John/Zenom" target="_blank" rel="noopener" class="proj-link proj-link-secondary">GitHub →</a>
         </div>
       </div>
-      <div class="sidebar">
-        <div class="scard">
-          <span class="scard-title">Agent specs</span>
-          <div class="scard-metrics">
-            <div class="metric-val">20s</div><div class="metric-label">decision cycle</div>
-            <div class="metric-val">npm</div><div class="metric-label">published SDK</div>
-            <div class="metric-val">3</div><div class="metric-label">framework integrations</div>
-            <div class="metric-val">∞</div><div class="metric-label">on-chain audit trail</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- ═══ ERNIE ═══ -->
-<div class="case-study" id="ernie">
-  <div class="case-inner">
-    <div class="case-header reveal">
-      <div>
-        <span class="tag tag-muted">Analytics Platform</span>
-        <h2 class="case-title">ERNIE: Engagement and Retention Network Intelligence Engine</h2>
-        <div class="case-role">ML Engineer · Blockradar Case Study · 2024</div>
-      </div>
-      <div class="case-links">
-        <a href="https://github.com/04-John/ERNIE" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub →</a>
-      </div>
-    </div>
-    <div class="case-body">
-      <div>
-        <p class="case-desc">ML-powered user engagement and retention analytics built as a case study for Blockradar. Surfaces churn signals, engagement scoring, and cohort patterns from blockchain product user behaviour data.</p>
-        <ul class="case-bullets">
-          <li>Churn prediction model surfacing at-risk users before they drop off</li>
-          <li>Engagement scoring across user cohorts to identify high-value segments</li>
-          <li>Retention funnel analytics with drop-off diagnostics</li>
-          <li>Streamlit dashboard for non-technical stakeholders</li>
-        </ul>
-        <div class="stack" style="margin-top:1.75rem">
-          <span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">SQL</span>
-          <span class="chip">Streamlit</span><span class="chip">pandas</span><span class="chip">Plotly</span>
+      <div class="mini-card reveal" id="adfraud">
+        <span class="tag tag-muted">Analysis</span>
+        <div class="mini-name">Mobile Ad Fraud Detection via Clustering</div>
+        <div class="mini-role">Anomaly detection · 2026</div>
+        <p class="mini-desc">Unsupervised clustering of mobile ad clicks to surface IPs that behave like device farms, on a 100,000-click sample of the TalkingData dataset. DBSCAN over five per-IP features isolated four small candidate clusters that convert at 0% to 0.16%, against 0.67% for normal traffic (chi-square p below 0.001). Flagging at the 95th percentile of distance from normal catches all of them at a 4.8% false-positive rate. The write-up states the caveats, including that timing alone is not a reliable signal. The scoring API and explainability steps are not built yet.</p>
+        <div class="stack"><span class="chip">DBSCAN</span><span class="chip">scikit-learn</span><span class="chip">SciPy</span><span class="chip">pandas</span></div>
+        <div class="mini-links">
+          <a href="https://github.com/04-John/mobile-adfraud-clustering" target="_blank" rel="noopener" class="proj-link proj-link-secondary">GitHub →</a>
         </div>
       </div>
-      <div class="sidebar">
-        <div class="scard">
-          <span class="scard-title">Context</span>
-          <p style="font-size:12.5px;color:var(--muted);line-height:1.7">Case study demonstrating ML for product analytics in a blockchain context. Shows depth beyond infrastructure into user intelligence.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- ═══ AD FRAUD ═══ -->
-<div class="case-study" id="adfraud">
-  <div class="case-inner">
-    <div class="case-header reveal">
-      <div>
-        <span class="tag tag-muted">In Development</span>
-        <h2 class="case-title">Mobile Ad Fraud Detection via Clustering</h2>
-        <div class="case-role">ML Engineer · Anomaly Detection · 2025</div>
+      <div class="mini-card reveal" id="crime">
+        <span class="tag tag-amber">In development</span>
+        <div class="mini-name">Crime Analytics Platform</div>
+        <div class="mini-role">Law enforcement ML · 2025 to Present</div>
+        <p class="mini-desc">Crime analytics for law enforcement agencies: predictive modelling of crime patterns across place and time, anomaly detection for unusual incident clusters, and investigation support. Informed by a B.Sc. in Criminology from FUOYE. Most crime analytics tools are expensive, US-centric, and unavailable to African law enforcement. That is the gap.</p>
+        <div class="stack"><span class="chip">Python</span><span class="chip">Geospatial</span><span class="chip">FastAPI</span></div>
       </div>
-      <div class="case-links">
-        <a href="https://github.com/04-John/mobile-adfraud-clustering" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub →</a>
-      </div>
-    </div>
-    <div class="case-body">
-      <div>
-        <p class="case-desc">Unsupervised anomaly detection for mobile ad click fraud using the TalkingData dataset: 184 million click records. Identifies device farms and bot networks by clustering behavioural patterns across IP, device, OS, app, and channel dimensions.</p>
-        <ul class="case-bullets">
-          <li>HDBSCAN primary clustering for variable-density fraud clusters with DBSCAN for noise isolation</li>
-          <li>79-plus rolling window features per IP, device, and OS capturing click velocity, inter-arrival times, app diversity, and channel switching</li>
-          <li>Chi-square and KL divergence cross-population comparison between flagged and clean populations</li>
-          <li>SHAP values per flagged cluster for auditable, actionable explanations</li>
-          <li>FastAPI scoring endpoint for near real-time integration</li>
-        </ul>
-        <div class="stack" style="margin-top:1.75rem">
-          <span class="chip">HDBSCAN</span><span class="chip">DBSCAN</span><span class="chip">scikit-learn</span>
-          <span class="chip">SHAP</span><span class="chip">FastAPI</span><span class="chip">pandas</span>
-          <span class="chip">NumPy</span><span class="chip">pytest</span>
-        </div>
-      </div>
-      <div class="sidebar">
-        <div class="scard">
-          <span class="scard-title">Dataset scale</span>
-          <div style="font-size:13px;color:var(--muted)">TalkingData AdTracking: 184 million click records with IP, device, OS, app, channel, and conversion outcome.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- ═══ CRIME ═══ -->
-<div class="case-study" id="crime">
-  <div class="case-inner">
-    <div class="case-header reveal">
-      <div>
-        <span class="tag tag-amber">In Development</span>
-        <h2 class="case-title">Crime Analytics Platform</h2>
-        <div class="case-role">ML Engineer · Law Enforcement · 2025 to Present</div>
-      </div>
-    </div>
-    <div class="case-body">
-      <div>
-        <p class="case-desc">Intelligence-grade crime analytics for law enforcement agencies. Applying the same rigour used in financial systems: predictive modelling, pattern detection, anomaly identification, applied to public safety data. Informed by a B.Sc. in Criminology from FUOYE, which most ML engineers do not have.</p>
-        <ul class="case-bullets">
-          <li>Predictive crime pattern modelling across geographic and temporal dimensions</li>
-          <li>Anomaly detection for identifying unusual incident clusters</li>
-          <li>Investigation support tooling for data-driven case analysis</li>
-          <li>The USA Crime Analysis project from Phase 1 in 2021 is where this started. Phase 3 will finish it.</li>
-        </ul>
-      </div>
-      <div class="sidebar">
-        <div class="scard">
-          <span class="scard-title">Why this domain</span>
-          <p style="font-size:12.5px;color:var(--muted);line-height:1.7">B.Sc. Criminology from FUOYE. The intersection of ML and public safety is underserved in Africa. Most crime analytics tools are expensive, US-centric, and unavailable to African law enforcement. That is the gap.</p>
-        </div>
-      </div>
     </div>
   </div>
 </div>
